@@ -26,3 +26,9 @@ Thumbs.db
 # Editor
 .vscode/
 .idea/
+
+# opencode
+.impeccable/
+PRODUCT.md
+DESIGN.md
+AGENTS.md

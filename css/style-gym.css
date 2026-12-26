@@ -259,7 +259,7 @@ h4 {
   position: relative;
   background:
     linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.7)),
-    url("/assets/images/gym/hero.webp?auto=format&fit=crop&w=1920&q=80")
+    url("../assets/images/gym/hero.webp?auto=format&fit=crop&w=1920&q=80")
       center/cover no-repeat;
 }
 

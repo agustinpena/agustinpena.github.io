@@ -1,98 +1,82 @@
-/* ---------- Data ---------- */
+/* ---------- Data (translated to English) ---------- */
 const musicData = [
   {
-    title: "Nocturno en Mi Mayor",
+    title: "Nocturne in E Major",
     year: "2024",
-    img: "/assets/images/music/music/nocturno.jpg?auto=format&fit=crop&w=600&q=80",
+    img: "../../assets/images/music/music/nocturno.jpg?auto=format&fit=crop&w=600&q=80",
   },
-
   {
-    title: "Memorias del Sur",
+    title: "Memories of the South",
     year: "2023",
-    img: "/assets/images/music/music/memorias.jpg?auto=format&fit=crop&w=600&q=80",
+    img: "../../assets/images/music/music/memorias.jpg?auto=format&fit=crop&w=600&q=80",
   },
-
   {
-    title: "Preludio en Azul",
+    title: "Prelude in Blue",
     year: "2022",
-    img: "/assets/images/music/music/preludio.jpg?auto=format&fit=crop&w=600&q=80",
+    img: "../../assets/images/music/music/preludio.jpg?auto=format&fit=crop&w=600&q=80",
   },
-
   {
-    title: "Vals para Elena",
+    title: "Waltz for Elena",
     year: "2021",
-    img: "/assets/images/music/music/vals.jpg?auto=format&fit=crop&w=600&q=80",
+    img: "../../assets/images/music/music/vals.jpg?auto=format&fit=crop&w=600&q=80",
   },
-
   {
-    title: "Lluvia en la Ventana",
+    title: "Rain at the Window",
     year: "2020",
-    img: "/assets/images/music/music/lluvia.jpg?auto=format&fit=crop&w=600&q=80",
+    img: "../../assets/images/music/music/lluvia.jpg?auto=format&fit=crop&w=600&q=80",
   },
-
   {
-    title: "Canción de Cuna",
+    title: "Lullaby",
     year: "2019",
-    img: "/assets/images/music/music/cuna.jpg?auto=format&fit=crop&w=600&q=80",
+    img: "../../assets/images/music/music/cuna.jpg?auto=format&fit=crop&w=600&q=80",
   },
-
   {
-    title: "Reflejos",
+    title: "Reflections",
     year: "2018",
-    img: "/assets/images/music/music/reflejos.jpg?auto=format&fit=crop&w=600&q=80",
+    img: "../../assets/images/music/music/reflejos.jpg?auto=format&fit=crop&w=600&q=80",
   },
-
   {
-    title: "El Último Adiós",
+    title: "The Last Goodbye",
     year: "2017",
-    img: "/assets/images/music/music/adios.jpg?auto=format&fit=crop&w=600&q=80",
+    img: "../../assets/images/music/music/adios.jpg?auto=format&fit=crop&w=600&q=80",
   },
 ];
 
 const videoData = [
   {
-    title: "Nocturno en Mi Mayor — Sala Nezahualcóyotl",
-    type: "Concierto en Vivo 2024",
-    thumb:
-      "/assets/images/music/videos/live-nocturno.jpg?auto=format&fit=crop&w=800&q=80",
+    title: "Nocturne in E Major — Sala Nezahualcóyotl",
+    type: "Live Concert 2024",
+    thumb: "../../assets/images/music/videos/live-nocturno.jpg?auto=format&fit=crop&w=800&q=80",
     ytId: "jFbWGBV8kcI",
   },
-
   {
-    title: "Memorias del Sur — Recital Teatro Colón",
-    type: "Concierto en Vivo 2024",
-    thumb:
-      "/assets/images/music/videos/live-memorias.jpg?auto=format&fit=crop&w=800&q=80",
+    title: "Memories of the South — Teatro Colón Recital",
+    type: "Live Concert 2024",
+    thumb: "../../assets/images/music/videos/live-memorias.jpg?auto=format&fit=crop&w=800&q=80",
     ytId: "HEFNBpbGg5M",
   },
-
   {
-    title: "Preludio en Azul — Sesión de Estudio",
-    type: "Estudio 2023",
-    thumb:
-      "/assets/images/music/videos/live-preludio.jpg?auto=format&fit=crop&w=800&q=80",
+    title: "Prelude in Blue — Studio Session",
+    type: "Studio Recording 2023",
+    thumb: "../../assets/images/music/videos/live-preludio.jpg?auto=format&fit=crop&w=800&q=80",
     ytId: "4Tr0otuiQuU",
   },
   {
-    title: "Vals para Elena — Festival de Invierno",
-    type: "Concierto en Vivo 2023",
-    thumb:
-      "/assets/images/music/videos/live-vals.jpg?auto=format&fit=crop&w=800&q=80",
+    title: "Waltz for Elena — Winter Festival",
+    type: "Live Concert 2023",
+    thumb: "../../assets/images/music/videos/live-vals.jpg?auto=format&fit=crop&w=800&q=80",
     ytId: "lTRiuFIWV54",
   },
   {
-    title: "Lluvia en la Ventana — Casa de la Cultura",
-    type: "Concierto en Vivo 2022",
-    thumb:
-      "/assets/images/music/videos/live-lluvia.jpg?auto=format&fit=crop&w=800&q=80",
+    title: "Rain at the Window — Cultural Center",
+    type: "Live Concert 2022",
+    thumb: "../../assets/images/music/videos/live-lluvia.jpg?auto=format&fit=crop&w=800&q=80",
     ytId: "9B3QQSXbBP0",
   },
-  // /assets/images/music/videos/live-reflejos.jpg?auto=format&fit=crop&w=800&q=80
   {
-    title: "Reflejos — Recital Íntimo",
-    type: "Concierto en Vivo 2022",
-    thumb:
-      "/assets/images/music/videos/live-reflejos.jpg?auto=format&fit=crop&w=800&q=80",
+    title: "Reflections — Intimate Recital",
+    type: "Live Concert 2022",
+    thumb: "../../assets/images/music/videos/live-reflejos.jpg?auto=format&fit=crop&w=800&q=80",
     ytId: "MPE5MfLu2AE",
   },
 ];
@@ -100,39 +84,39 @@ const videoData = [
 const concertData = [
   {
     day: "28",
-    month: "Ago",
-    title: "Nocturnos — Recital en Solitario",
+    month: "Aug",
+    title: "Nocturnes — Solo Recital",
     venue: "Sala Nezahualcóyotl",
-    city: "Ciudad de México, MX",
-    time: "20:00 h",
+    city: "Mexico City, MX",
+    time: "20:00",
   },
   {
     day: "14",
     month: "Sep",
-    title: "Memorias del Sur — Lanzamiento de Álbum",
+    title: "Memories of the South — Album Launch",
     venue: "Teatro Colón",
     city: "Buenos Aires, AR",
-    time: "21:00 h",
+    time: "21:00",
   },
   {
     day: "05",
     month: "Oct",
-    title: "Una Noche con Chopin",
+    title: "A Night with Chopin",
     venue: "Palau de la Música",
     city: "Barcelona, ES",
-    time: "19:30 h",
+    time: "19:30",
   },
 ];
 
 const galleryImages = [
-  "/assets/images/music/gallery/gallery-01.jpg?auto=format&fit=crop&w=900&q=80",
-  "/assets/images/music/gallery/gallery-02.jpg?auto=format&fit=crop&w=600&q=80",
-  "/assets/images/music/gallery/gallery-03.jpg?auto=format&fit=crop&w=600&q=80",
-  "/assets/images/music/gallery/gallery-04.jpg?auto=format&fit=crop&w=600&q=80",
-  "/assets/images/music/gallery/gallery-05.jpg?auto=format&fit=crop&w=600&q=80",
-  "/assets/images/music/gallery/gallery-06.jpg?auto=format&fit=crop&w=900&q=80",
-  "/assets/images/music/gallery/gallery-07.jpg?auto=format&fit=crop&w=600&q=80",
-  "/assets/images/music/gallery/gallery-08.jpg?auto=format&fit=crop&w=600&q=80",
+  "../../assets/images/music/gallery/gallery-01.jpg?auto=format&fit=crop&w=900&q=80",
+  "../../assets/images/music/gallery/gallery-02.jpg?auto=format&fit=crop&w=600&q=80",
+  "../../assets/images/music/gallery/gallery-03.jpg?auto=format&fit=crop&w=600&q=80",
+  "../../assets/images/music/gallery/gallery-04.jpg?auto=format&fit=crop&w=600&q=80",
+  "../../assets/images/music/gallery/gallery-05.jpg?auto=format&fit=crop&w=600&q=80",
+  "../../assets/images/music/gallery/gallery-06.jpg?auto=format&fit=crop&w=900&q=80",
+  "../../assets/images/music/gallery/gallery-07.jpg?auto=format&fit=crop&w=600&q=80",
+  "../../assets/images/music/gallery/gallery-08.jpg?auto=format&fit=crop&w=600&q=80",
 ];
 
 /* ---------- Render dynamic sections ---------- */
@@ -144,11 +128,11 @@ function renderMusic() {
     <article class="music-card fade-in">
       <div class="music-art">
         <img src="${m.img}" alt="${m.title}" loading="lazy" />
-        <button class="play-btn" aria-label="Reproducir ${m.title}"><i class="fas fa-play"></i></button>
+        <button class="play-btn" aria-label="Play ${m.title}"><i class="fas fa-play"></i></button>
       </div>
       <div class="music-info">
         <h3>${m.title}</h3>
-        <span class="year">Compuesta en ${m.year}</span>
+        <span class="year">Composed in ${m.year}</span>
       </div>
     </article>
   `,
@@ -196,7 +180,7 @@ function renderConcerts() {
           <span><i class="fas fa-clock"></i>${c.time}</span>
         </div>
       </div>
-      <a href="#" class="btn btn-primary btn-sm">Comprar Entradas</a>
+      <a href="#" class="btn btn-primary btn-sm">Buy Tickets</a>
     </div>
   `,
     )
@@ -209,7 +193,7 @@ function renderGallery() {
     .map(
       (src, i) => `
     <div class="gallery-item fade-in">
-      <img src="${src}" alt="Imagen de galería ${i + 1}" loading="lazy" />
+      <img src="${src}" alt="Gallery image ${i + 1}" loading="lazy" />
     </div>
   `,
     )
@@ -319,21 +303,19 @@ form.addEventListener("submit", (e) => {
 
   if (!name || !email || !message) {
     formStatus.className = "form-status error";
-    formStatus.textContent = "Por favor, completa todos los campos.";
+    formStatus.textContent = "Please fill in all fields.";
     return;
   }
   if (!emailRe.test(email)) {
     formStatus.className = "form-status error";
-    formStatus.textContent = "Por favor, ingresa un correo electrónico válido.";
+    formStatus.textContent = "Please enter a valid email address.";
     return;
   }
 
   // Simulate sending
   formStatus.className = "form-status success";
   formStatus.textContent =
-    "✓ Gracias, " +
-    name +
-    ". Tu mensaje ha sido enviado. Responderé en un plazo de 48 horas.";
+    "✓ Thank you, " + name + ". Your message has been sent. I'll respond within 48 hours.";
   form.reset();
   setTimeout(() => {
     formStatus.className = "form-status";

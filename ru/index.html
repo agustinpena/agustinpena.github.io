@@ -49,6 +49,8 @@
     />
   </head>
   <body class="grid-bg">
+    <a href="#main" class="skip-link">Перейти к основному содержимому</a>
+
     <!-- ==================== NAVIGATION ==================== -->
     <nav
       id="navbar"
@@ -56,11 +58,11 @@
     >
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex items-center justify-between h-16 lg:h-20">
-          <a href="#hero" class="flex items-center gap-2 group">
+          <a href="#hero" class="flex items-center gap-2 group touch-target">
             <!-- Logo image-->
             <img
               src="/assets/images/logo.svg"
-              alt="IxeLab logo"
+              alt="Логотип IxeLab"
               class="w-9 h-9 object-contain group-hover:shadow-lg group-hover:shadow-primary/30 transition-shadow"
             />
             <span class="text-4xl font-bold tracking-tight leading-[36px]"
@@ -127,10 +129,13 @@
           <!-- Mobile Menu Button -->
           <button
             id="menu-btn"
-            class="lg:hidden text-gray-300 hover:text-white p-2"
-            aria-label="Open menu"
+            type="button"
+            class="lg:hidden text-gray-300 hover:text-white touch-target"
+            aria-label="Открыть меню"
+            aria-controls="mobile-menu"
+            aria-expanded="false"
           >
-            <i class="fas fa-bars"></i>
+            <i class="fas fa-bars" aria-hidden="true"></i>
           </button>
         </div>
       </div>
@@ -140,13 +145,18 @@
     <div
       id="menu-overlay"
       class="fixed inset-0 bg-dark-900/80 backdrop-blur-sm z-50 hidden"
-      onclick="closeMobileMenu()"
+      aria-hidden="true"
     ></div>
 
     <!-- Mobile Menu -->
     <div
       id="mobile-menu"
       class="mobile-menu fixed top-0 right-0 bottom-0 w-72 bg-dark-800 z-50 shadow-2xl"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Меню навигации"
+      aria-hidden="true"
+      inert
     >
       <div
         class="flex items-center justify-between p-4 border-b border-dark-600"
@@ -154,7 +164,7 @@
         <div class="flex items-center gap-2">
           <img
             src="/assets/images/logo.svg"
-            alt="IxeLab logo"
+            alt="Логотип IxeLab"
             class="w-8 h-8 object-contain"
           />
           <span class="text-4xl font-bold leading-[32px]"
@@ -162,52 +172,47 @@
           >
         </div>
         <button
-          onclick="closeMobileMenu()"
-          class="text-gray-400 hover:text-white p-1"
-          aria-label="Close menu"
+          id="menu-close"
+          type="button"
+          class="text-gray-400 hover:text-white touch-target"
+          aria-label="Закрыть меню"
         >
-          <i class="fas fa-times"></i>
+          <i class="fas fa-times" aria-hidden="true"></i>
         </button>
       </div>
       <div class="p-4 flex flex-col gap-1">
         <a
           href="#services"
-          onclick="closeMobileMenu()"
           class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-300 hover:text-white hover:bg-dark-600 transition-all"
         >
           <i class="fas fa-th-large text-primary"></i> Услуги
         </a>
         <a
           href="#about"
-          onclick="closeMobileMenu()"
           class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-300 hover:text-white hover:bg-dark-600 transition-all"
         >
           <i class="fas fa-user text-primary"></i> Об IxeLab
         </a>
         <a
           href="#process"
-          onclick="closeMobileMenu()"
           class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-300 hover:text-white hover:bg-dark-600 transition-all"
         >
           <i class="fas fa-code-branch text-primary"></i> Процесс
         </a>
         <a
           href="#portfolio"
-          onclick="closeMobileMenu()"
           class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-300 hover:text-white hover:bg-dark-600 transition-all"
         >
           <i class="fas fa-folder-open text-primary"></i> Портфолио
         </a>
         <a
           href="#pricing"
-          onclick="closeMobileMenu()"
           class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-300 hover:text-white hover:bg-dark-600 transition-all"
         >
           <i class="fas fa-tag text-primary"></i> Цены
         </a>
         <a
           href="#faq"
-          onclick="closeMobileMenu()"
           class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-300 hover:text-white hover:bg-dark-600 transition-all"
         >
           <i class="fas fa-question-circle text-primary"></i> Частые вопросы
@@ -215,7 +220,6 @@
 
         <a
           href="/"
-          onclick="closeMobileMenu()"
           class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-300 hover:text-white hover:bg-dark-600 transition-all"
         >
           🇪🇸 Español
@@ -223,7 +227,6 @@
 
         <a
           href="/en/"
-          onclick="closeMobileMenu()"
           class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-300 hover:text-white hover:bg-dark-600 transition-all"
         >
           🇺🇸 English
@@ -232,7 +235,6 @@
         <div class="mt-4 pt-4 border-t border-dark-600">
           <a
             href="#contact"
-            onclick="closeMobileMenu()"
             class="flex items-center justify-center gap-2 px-5 py-3 bg-primary hover:bg-accent text-dark-900 font-semibold rounded-lg transition-all w-full"
           >
             Контакты <i class="fas fa-arrow-right"></i>
@@ -241,6 +243,7 @@
       </div>
     </div>
 
+    <main id="main" tabindex="-1">
     <!-- ==================== HERO SECTION ==================== -->
     <section
       id="hero"
@@ -311,9 +314,9 @@
                   class="text-3xl font-bold text-white stat-number"
                   data-target="50"
                 >
-                  0
+                  50+
                 </div>
-                <div class="text-sm text-gray-500 mt-1">
+                <div class="text-sm text-gray-400 mt-1">
                   Завершённых проектов
                 </div>
               </div>
@@ -322,10 +325,10 @@
                   class="text-3xl font-bold text-white stat-number"
                   data-target="100"
                 >
-                  0
+                  100%
                 </div>
-                <div class="text-sm text-gray-500 mt-1 flex items-center gap-1">
-                  % Удовлетворённости
+                <div class="text-sm text-gray-400 mt-1 flex items-center gap-1">
+                  Удовлетворённости
                 </div>
               </div>
               <div>
@@ -333,9 +336,9 @@
                   class="text-3xl font-bold text-white stat-number"
                   data-target="5"
                 >
-                  0
+                  5+
                 </div>
-                <div class="text-sm text-gray-500 mt-1">Лет опыта</div>
+                <div class="text-sm text-gray-400 mt-1">Лет опыта</div>
               </div>
             </div>
           </div>
@@ -349,7 +352,7 @@
                   <div class="w-3 h-3 rounded-full bg-red-500"></div>
                   <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
                   <div class="w-3 h-3 rounded-full bg-green-500"></div>
-                  <span class="ml-2 text-xs text-gray-500 font-mono"
+                  <span class="ml-2 text-xs text-gray-400 font-mono"
                     >index.html</span
                   >
                 </div>
@@ -357,46 +360,46 @@
                   class="code-block p-4 text-sm leading-relaxed overflow-hidden"
                 >
                   <div>
-                    <span class="text-gray-500">&lt;</span
+                    <span class="text-gray-400">&lt;</span
                     ><span class="text-pink-400">div</span>
                     <span class="text-yellow-300">class</span
-                    ><span class="text-gray-500">=</span
+                    ><span class="text-gray-400">=</span
                     ><span class="text-green-400">"business"</span
-                    ><span class="text-gray-500">&gt;</span>
+                    ><span class="text-gray-400">&gt;</span>
                   </div>
                   <div class="ml-4">
-                    <span class="text-gray-500">&lt;</span
+                    <span class="text-gray-400">&lt;</span
                     ><span class="text-pink-400">h1</span
-                    ><span class="text-gray-500">&gt;</span
+                    ><span class="text-gray-400">&gt;</span
                     ><span class="text-white">Your Brand Online</span
-                    ><span class="text-gray-500">&lt;/</span
+                    ><span class="text-gray-400">&lt;/</span
                     ><span class="text-pink-400">h1</span
-                    ><span class="text-gray-500">&gt;</span>
+                    ><span class="text-gray-400">&gt;</span>
                   </div>
                   <div class="ml-4">
-                    <span class="text-gray-500">&lt;</span
+                    <span class="text-gray-400">&lt;</span
                     ><span class="text-pink-400">p</span
-                    ><span class="text-gray-500">&gt;</span
+                    ><span class="text-gray-400">&gt;</span
                     ><span class="text-cyan-300">Beautiful & Fast</span
-                    ><span class="text-gray-500">&lt;/</span
+                    ><span class="text-gray-400">&lt;/</span
                     ><span class="text-pink-400">p</span
-                    ><span class="text-gray-500">&gt;</span>
+                    ><span class="text-gray-400">&gt;</span>
                   </div>
                   <div>
-                    <span class="text-gray-500">&lt;/</span
+                    <span class="text-gray-400">&lt;/</span
                     ><span class="text-pink-400">div</span
-                    ><span class="text-gray-500">&gt;</span>
+                    ><span class="text-gray-400">&gt;</span>
                   </div>
                   <div class="mt-2">
-                    <span class="text-gray-500">✓</span>
+                    <span class="text-gray-400">✓</span>
                     <span class="text-gray-400">Responsive Design</span>
                   </div>
                   <div>
-                    <span class="text-gray-500">✓</span>
+                    <span class="text-gray-400">✓</span>
                     <span class="text-gray-400">SEO Optimized</span>
                   </div>
                   <div>
-                    <span class="text-gray-500">✓</span>
+                    <span class="text-gray-400">✓</span>
                     <span class="text-gray-400">Lightning Fast</span>
                   </div>
                   <div>
@@ -456,7 +459,7 @@
               профессионального присутствия вашего бизнеса в интернете.
             </p>
             <ul
-              class="text-sm text-gray-400 grid grid-cols-2 gap-x-4 gap-y-1 mb-4"
+              class="text-sm text-gray-400 grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1 mb-4"
             >
               <li class="flex items-center gap-2">
                 <i class="fas fa-check text-primary"></i> Дизайн под ваш бренд
@@ -473,7 +476,7 @@
             </ul>
           </div>
 
-          <!-- Servicio 2: Landing Page -->
+          <!-- Service 2: Landing Page -->
           <div class="glass-card rounded-2xl p-8 fade-in">
             <div
               class="w-14 h-14 rounded-xl bg-cyan-400/10 border border-cyan-400/20 flex items-center justify-center mb-6"
@@ -486,7 +489,7 @@
               Идеально для запуска продукта или услуги.
             </p>
             <ul
-              class="text-sm text-gray-400 grid grid-cols-2 gap-x-4 gap-y-1 mb-4"
+              class="text-sm text-gray-400 grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1 mb-4"
             >
               <li class="flex items-center gap-2">
                 <i class="fas fa-check text-primary"></i> Дизайн для конверсии
@@ -517,7 +520,7 @@
               устройства.
             </p>
             <ul
-              class="text-sm text-gray-400 grid grid-cols-2 gap-x-4 gap-y-1 mb-4"
+              class="text-sm text-gray-400 grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1 mb-4"
             >
               <li class="flex items-center gap-2">
                 <i class="fas fa-check text-primary"></i> Адаптация для телефона
@@ -550,7 +553,7 @@
               ускорим работу.
             </p>
             <ul
-              class="text-sm text-gray-400 grid grid-cols-2 gap-x-4 gap-y-1 mb-4"
+              class="text-sm text-gray-400 grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1 mb-4"
             >
               <li class="flex items-center gap-2">
                 <i class="fas fa-check text-primary"></i> Современный дизайн
@@ -579,7 +582,11 @@
             <div class="glass rounded-2xl p-1 glow-blue">
               <img
                 src="/assets/images/main/about_me.jpg"
-                alt="Developer workspace"
+                alt="Рабочее место веб-разработчика"
+                width="800"
+                height="533"
+                loading="lazy"
+                decoding="async"
                 class="rounded-xl w-full object-cover"
               />
             </div>
@@ -636,7 +643,6 @@
               профессиональное цифровое присутствие без сложностей и завышенных
               цен.
             </p>
-            <!-- <p class="text-gray-400 leading-relaxed mb-8"> -->
             <p class="text-gray-400 text-lg leading-relaxed mb-6">
               Мы — небольшая, но высоко вовлечённая команда. Специализируемся на
               HTML, CSS и JavaScript. Подходим к каждому проекту индивидуально,
@@ -802,169 +808,223 @@
             Недавние <span class="gradient-text">проекты</span>
           </h2>
           <p class="text-gray-400 max-w-2xl mx-auto text-lg">
-            Выборка сайтов, созданных для бизнеса, как ваш.
+            Подборка сайтов, созданных для бизнеса, как ваш.
           </p>
         </div>
 
-        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="portfolio-grid">
           <!-- Project 1 -->
           <a
-            href="projects/cafe/"
+            href="../projects/cafe/"
             target="_blank"
             rel="noopener noreferrer"
-            class="work-card glass-card rounded-2xl overflow-hidden group fade-in no-underline"
+            class="work-card portfolio-card glass-card rounded-2xl overflow-hidden group fade-in no-underline"
           >
-            <div
-              class="portfolio-card glass-card rounded-2xl overflow-hidden group fade-in"
-            >
-              <div class="relative overflow-hidden">
-                <img
-                  src="/assets/images/main/cafe.jpg"
-                  alt="Sitio web para Restaurante"
-                  class="w-full h-52 object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-                <div
-                  class="portfolio-overlay absolute inset-0 bg-dark-900/80 flex items-center justify-center"
-                >
-                  <div class="flex gap-3">
-                    <span
-                      class="px-3 py-1 rounded-full glass text-xs text-primary"
-                      >HTML</span
-                    >
-                    <span
-                      class="px-3 py-1 rounded-full glass text-xs text-primary"
-                      >CSS</span
-                    >
-                    <span
-                      class="px-3 py-1 rounded-full glass text-xs text-primary"
-                      >JS</span
-                    >
-                  </div>
+            <div class="relative overflow-hidden">
+              <img
+                src="/assets/images/main/cafe.jpg"
+                alt="Превью сайта Aroma Café"
+                width="800"
+                height="450"
+                loading="lazy"
+                decoding="async"
+                class="w-full h-52 object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <div
+                class="portfolio-overlay absolute inset-0 bg-dark-900/80 flex items-center justify-center"
+              >
+                <div class="flex gap-3">
+                  <span
+                    class="px-3 py-1 rounded-full glass text-xs text-primary"
+                    >HTML</span
+                  >
+                  <span
+                    class="px-3 py-1 rounded-full glass text-xs text-primary"
+                    >CSS</span
+                  >
+                  <span
+                    class="px-3 py-1 rounded-full glass text-xs text-primary"
+                    >JS</span
+                  >
                 </div>
               </div>
-              <div class="p-6">
-                <h3 class="text-lg font-bold mb-2">Aroma Café</h3>
-                <p class="text-gray-400 text-sm mb-4">
-                  Одностраничный сайт для кофейни с уютным дизайном, меню,
-                  отзывами и системой бронирования. Полностью адаптивный.
-                </p>
-                <div class="flex items-center justify-between">
-                  <span
-                    class="text-xs text-primary font-mono uppercase tracking-wider"
-                    >Ресторан</span
-                  >
-                  <i
-                    class="fas fa-external-link-alt text-gray-500 group-hover:text-primary transition-colors"
-                  ></i>
-                </div>
+            </div>
+            <div class="p-6">
+              <h3 class="text-lg font-bold mb-2">Aroma Café</h3>
+              <p class="text-gray-400 text-sm mb-4">
+                Одностраничный сайт для кофейни с уютным дизайном, меню,
+                отзывами и системой бронирования. Полностью адаптивный.
+              </p>
+              <div class="flex items-center justify-between">
+                <span
+                  class="text-xs text-primary font-mono uppercase tracking-wider"
+                  >Ресторан</span
+                >
+                <i
+                  class="fas fa-external-link-alt text-gray-400 group-hover:text-primary transition-colors"
+                ></i>
               </div>
             </div>
           </a>
 
           <!-- Project 2 -->
           <a
-            href="projects/music/"
+            href="../projects/music/"
             target="_blank"
             rel="noopener noreferrer"
-            class="work-card glass-card rounded-2xl overflow-hidden group fade-in no-underline"
+            class="work-card portfolio-card glass-card rounded-2xl overflow-hidden group fade-in no-underline"
           >
-            <div
-              class="portfolio-card glass-card rounded-2xl overflow-hidden group fade-in"
-            >
-              <div class="relative overflow-hidden">
-                <img
-                  src="/assets/images/main/piano.jpg"
-                  alt="Sitio Web para Músico"
-                  class="w-full h-52 object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-                <div
-                  class="portfolio-overlay absolute inset-0 bg-dark-900/80 flex items-center justify-center"
-                >
-                  <div class="flex gap-3">
-                    <span
-                      class="px-3 py-1 rounded-full glass text-xs text-primary"
-                      >HTML</span
-                    >
-                    <span
-                      class="px-3 py-1 rounded-full glass text-xs text-primary"
-                      >CSS</span
-                    >
-                  </div>
+            <div class="relative overflow-hidden">
+              <img
+                src="/assets/images/main/piano.jpg"
+                alt="Превью сайта пианиста Ивана Смирнова"
+                width="800"
+                height="450"
+                loading="lazy"
+                decoding="async"
+                class="w-full h-52 object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <div
+                class="portfolio-overlay absolute inset-0 bg-dark-900/80 flex items-center justify-center"
+              >
+                <div class="flex gap-3">
+                  <span
+                    class="px-3 py-1 rounded-full glass text-xs text-primary"
+                    >HTML</span
+                  >
+                  <span
+                    class="px-3 py-1 rounded-full glass text-xs text-primary"
+                    >CSS</span
+                  >
                 </div>
               </div>
-              <div class="p-6">
-                <h3 class="text-lg font-bold mb-2">Иван Смирнов ✨ Пианист</h3>
-                <p class="text-gray-400 text-sm mb-4">
-                  Сайт для пианиста и композитора: биография, каталог
-                  композиций, видео с концертов, расписание, галерея и форма
-                  связи.
-                </p>
-                <div class="flex items-center justify-between">
-                  <span
-                    class="text-xs text-primary font-mono uppercase tracking-wider"
-                    >Искусство</span
-                  >
-                  <i
-                    class="fas fa-external-link-alt text-gray-500 group-hover:text-primary transition-colors"
-                  ></i>
-                </div>
+            </div>
+            <div class="p-6">
+              <h3 class="text-lg font-bold mb-2">Иван Смирнов ✨ Пианист</h3>
+              <p class="text-gray-400 text-sm mb-4">
+                Сайт для пианиста и композитора: биография, каталог композиций,
+                видео с концертов, расписание, галерея и форма связи.
+              </p>
+              <div class="flex items-center justify-between">
+                <span
+                  class="text-xs text-primary font-mono uppercase tracking-wider"
+                  >Искусство</span
+                >
+                <i
+                  class="fas fa-external-link-alt text-gray-400 group-hover:text-primary transition-colors"
+                ></i>
               </div>
             </div>
           </a>
 
           <!-- Project 3 -->
-
           <a
-            href="projects/gym/"
+            href="../projects/gym/"
             target="_blank"
             rel="noopener noreferrer"
-            class="work-card glass-card rounded-2xl overflow-hidden group fade-in no-underline"
+            class="work-card portfolio-card glass-card rounded-2xl overflow-hidden group fade-in no-underline"
           >
-            <div
-              class="portfolio-card glass-card rounded-2xl overflow-hidden group fade-in"
-            >
-              <div class="relative overflow-hidden">
-                <img
-                  src="/assets/images/main/gym.jpg"
-                  alt="Sito web para gimnasio"
-                  class="w-full h-52 object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-                <div
-                  class="portfolio-overlay absolute inset-0 bg-dark-900/80 flex items-center justify-center"
-                >
-                  <div class="flex gap-3">
-                    <span
-                      class="px-3 py-1 rounded-full glass text-xs text-primary"
-                      >HTML</span
-                    >
-                    <span
-                      class="px-3 py-1 rounded-full glass text-xs text-primary"
-                      >CSS</span
-                    >
-                    <span
-                      class="px-3 py-1 rounded-full glass text-xs text-primary"
-                      >JS</span
-                    >
-                  </div>
+            <div class="relative overflow-hidden">
+              <img
+                src="/assets/images/main/gym.jpg"
+                alt="Превью сайта тренажёрного зала Iron Forge"
+                width="800"
+                height="450"
+                loading="lazy"
+                decoding="async"
+                class="w-full h-52 object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <div
+                class="portfolio-overlay absolute inset-0 bg-dark-900/80 flex items-center justify-center"
+              >
+                <div class="flex gap-3">
+                  <span
+                    class="px-3 py-1 rounded-full glass text-xs text-primary"
+                    >HTML</span
+                  >
+                  <span
+                    class="px-3 py-1 rounded-full glass text-xs text-primary"
+                    >CSS</span
+                  >
+                  <span
+                    class="px-3 py-1 rounded-full glass text-xs text-primary"
+                    >JS</span
+                  >
                 </div>
               </div>
-              <div class="p-6">
-                <h3 class="text-lg font-bold mb-2">
-                  Тренажёрный зал Iron Forge
-                </h3>
-                <p class="text-gray-400 text-sm mb-4">
-                  Сайт для тренажёрного зала: каталог тренировок, профили
-                  тренеров, планы членства, отзывы, галерея и форма связи.
-                </p>
-                <div class="flex items-center justify-between">
+            </div>
+            <div class="p-6">
+              <h3 class="text-lg font-bold mb-2">
+                Тренажёрный зал Iron Forge
+              </h3>
+              <p class="text-gray-400 text-sm mb-4">
+                Сайт для тренажёрного зала: каталог тренировок, профили тренеров,
+                планы членства, отзывы, галерея и форма связи.
+              </p>
+              <div class="flex items-center justify-between">
+                <span
+                  class="text-xs text-primary font-mono uppercase tracking-wider"
+                  >Фитнес</span
+                >
+                <i
+                  class="fas fa-external-link-alt text-gray-400 group-hover:text-primary transition-colors"
+                ></i>
+              </div>
+            </div>
+          </a>
+
+          <!-- Project 4 -->
+          <a
+            href="../projects/kova/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="work-card portfolio-card glass-card rounded-2xl overflow-hidden group fade-in no-underline"
+          >
+            <div class="relative overflow-hidden">
+              <img
+                src="../assets/images/main/kova.jpg"
+                alt="Превью сайта Kova Audio M1"
+                width="800"
+                height="450"
+                loading="lazy"
+                decoding="async"
+                class="w-full h-52 object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <div
+                class="portfolio-overlay absolute inset-0 bg-dark-900/80 flex items-center justify-center"
+              >
+                <div class="flex gap-3">
                   <span
-                    class="text-xs text-primary font-mono uppercase tracking-wider"
-                    >Фитнес</span
+                    class="px-3 py-1 rounded-full glass text-xs text-primary"
+                    >HTML</span
                   >
-                  <i
-                    class="fas fa-external-link-alt text-gray-500 group-hover:text-primary transition-colors"
-                  ></i>
+                  <span
+                    class="px-3 py-1 rounded-full glass text-xs text-primary"
+                    >CSS</span
+                  >
+                  <span
+                    class="px-3 py-1 rounded-full glass text-xs text-primary"
+                    >JS</span
+                  >
                 </div>
+              </div>
+            </div>
+            <div class="p-6">
+              <h3 class="text-lg font-bold mb-2">Kova Audio M1</h3>
+              <p class="text-gray-400 text-sm mb-4">
+                Сайт-презентация карманного синтезатора Kova Audio M1:
+                фрезерованный алюминиевый корпус, три звуковых движка и 42
+                клавиши с чувствительностью к скорости нажатия. Интерактивный
+                переключатель движков, генерация волн и оформление предзаказа.
+              </p>
+              <div class="flex items-center justify-between">
+                <span
+                  class="text-xs text-primary font-mono uppercase tracking-wider"
+                  >Музыка и технологии</span
+                >
+                <i
+                  class="fas fa-external-link-alt text-gray-400 group-hover:text-primary transition-colors"
+                ></i>
               </div>
             </div>
           </a>
@@ -1140,85 +1200,9 @@
       </div>
     </section>
 
-    <!-- ==================== TESTIMONIALS SECTION ==================== -->
-
-    <!-- <section id="testimonials" class="py-20 lg:py-28 dot-bg">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center mb-16 fade-in">
-        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass text-sm text-primary mb-4">
-          <i class="fas fa-star"></i> Testimonials
-        </div>
-        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">
-          What my clients <span class="gradient-text">are saying</span>
-        </h2>
-        <p class="text-gray-400 max-w-2xl mx-auto text-lg">
-          Real feedback from real small business owners who trusted me with their online presence.
-        </p>
-      </div>
-
-      <div class="grid md:grid-cols-3 gap-6">
-
-        <div class="testimonial-card glass-card rounded-2xl p-8 fade-in">
-          <div class="flex items-center gap-1 mb-4">
-            <i class="fas fa-star text-yellow-400"></i>
-            <i class="fas fa-star text-yellow-400"></i>
-            <i class="fas fa-star text-yellow-400"></i>
-            <i class="fas fa-star text-yellow-400"></i>
-            <i class="fas fa-star text-yellow-400"></i>
-          </div>
-          <p class="text-gray-300 leading-relaxed mb-6">"Working with Ixe was a game-changer for our restaurant. Our new website looks incredible and we've seen a 40% increase in online reservations since launch. The process was smooth and communication was excellent."</p>
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center text-dark-900 font-bold text-sm">MR</div>
-            <div>
-              <div class="font-semibold text-sm">Marco Rossi</div>
-              <div class="text-xs text-gray-500">Owner, Bella Cucina</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="testimonial-card glass-card rounded-2xl p-8 fade-in">
-          <div class="flex items-center gap-1 mb-4">
-            <i class="fas fa-star text-yellow-400"></i>
-            <i class="fas fa-star text-yellow-400"></i>
-            <i class="fas fa-star text-yellow-400"></i>
-            <i class="fas fa-star text-yellow-400"></i>
-            <i class="fas fa-star text-yellow-400"></i>
-          </div>
-          <p class="text-gray-300 leading-relaxed mb-6">"I was worried about the cost and tech jargon, but Ixe made everything easy to understand. My spa's website is gorgeous and my clients love the booking system. Best investment I've made!"</p>
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-violet-400 to-purple-600 flex items-center justify-center text-white font-bold text-sm">SL</div>
-            <div>
-              <div class="font-semibold text-sm">Sarah Lin</div>
-              <div class="text-xs text-gray-500">Founder, Serenity Spa</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="testimonial-card glass-card rounded-2xl p-8 fade-in">
-          <div class="flex items-center gap-1 mb-4">
-            <i class="fas fa-star text-yellow-400"></i>
-            <i class="fas fa-star text-yellow-400"></i>
-            <i class="fas fa-star text-yellow-400"></i>
-            <i class="fas fa-star text-yellow-400"></i>
-            <i class="fas fa-star text-yellow-400"></i>
-          </div>
-          <p class="text-gray-300 leading-relaxed mb-6">"From concept to launch, the entire experience was seamless. The website perfectly captures our brand and has helped us attract larger projects. I genuinely couldn't be happier with the result."</p>
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-green-400 to-emerald-600 flex items-center justify-center text-white font-bold text-sm">JD</div>
-            <div>
-              <div class="font-semibold text-sm">James Dawson</div>
-              <div class="text-xs text-gray-500">CEO, BuildRight Co.</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section> -->
-
     <!-- ==================== FAQ SECTION ==================== -->
     <section id="faq" class="py-20 lg:py-28">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <!-- Cambié max-w-3xl a max-w-5xl -->
         <div class="text-center mb-16 fade-in">
           <div
             class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass text-sm text-primary mb-4"
@@ -1234,165 +1218,195 @@
         </div>
 
         <div class="grid md:grid-cols-2 gap-4">
-          <!-- Aquí está el cambio principal -->
           <!-- FAQ 1 -->
-          <div
-            class="glass-card rounded-2xl fade-in"
-            style="cursor: pointer"
-            onclick="toggleFaq(this)"
-          >
-            <div class="flex items-center justify-between p-6">
-              <h3 class="font-semibold pr-4">
-                Сколько времени занимает разработка сайта?
-              </h3>
-              <i class="fas fa-plus faq-icon text-primary flex-shrink-0"></i>
-            </div>
-            <div class="faq-answer px-6 pb-0">
+          <div class="glass-card rounded-2xl fade-in faq-item">
+            <h3 class="font-semibold">
+              <button
+                type="button"
+                class="faq-toggle p-6"
+                aria-expanded="false"
+                aria-controls="faq-answer-1"
+              >
+                <span class="pr-4">Сколько времени занимает разработка сайта?</span>
+                <i
+                  class="fas fa-plus faq-icon text-primary flex-shrink-0"
+                  aria-hidden="true"
+                ></i>
+              </button>
+            </h3>
+            <div id="faq-answer-1" class="faq-answer px-6 pb-0" hidden>
               <p class="text-gray-400 text-sm leading-relaxed pb-6">
-                Лендинг — 3–5 рабочих дней. Сайт-визитка (3–5 страниц) — 5–7
-                дней. Точные сроки определяем на первой встрече после обсуждения
-                объёма работ.
+                Лендинг — 3–5 рабочих дней. Сайт-визитка (3–5 страниц) — 5–7 дней.
+                Точные сроки определяем на первой встрече после обсуждения объёма работ.
               </p>
             </div>
           </div>
 
           <!-- FAQ 2 -->
-          <div
-            class="glass-card rounded-2xl fade-in"
-            style="cursor: pointer"
-            onclick="toggleFaq(this)"
-          >
-            <div class="flex items-center justify-between p-6">
-              <h3 class="font-semibold pr-4">
-                Что мне нужно предоставить для начала?
-              </h3>
-              <i class="fas fa-plus faq-icon text-primary flex-shrink-0"></i>
-            </div>
-            <div class="faq-answer px-6 pb-0">
+          <div class="glass-card rounded-2xl fade-in faq-item">
+            <h3 class="font-semibold">
+              <button
+                type="button"
+                class="faq-toggle p-6"
+                aria-expanded="false"
+                aria-controls="faq-answer-2"
+              >
+                <span class="pr-4">Что мне нужно предоставить для начала?</span>
+                <i
+                  class="fas fa-plus faq-icon text-primary flex-shrink-0"
+                  aria-hidden="true"
+                ></i>
+              </button>
+            </h3>
+            <div id="faq-answer-2" class="faq-answer px-6 pb-0" hidden>
               <p class="text-gray-400 text-sm leading-relaxed pb-6">
-                Достаточно идеи и контакта. Мы помогаем с текстами, фото и
-                логотипом. Если у вас уже есть материалы — отлично! Если нет,
-                помогаем со структурой и подбором изображений.
+                Достаточно идеи и контакта. Мы помогаем с текстами, фото и логотипом.
+                Если у вас уже есть материалы — отлично! Если нет, помогаем со
+                структурой и подбором изображений.
               </p>
             </div>
           </div>
 
           <!-- FAQ 3 -->
-          <div
-            class="glass-card rounded-2xl fade-in"
-            style="cursor: pointer"
-            onclick="toggleFaq(this)"
-          >
-            <div class="flex items-center justify-between p-6">
-              <h3 class="font-semibold pr-4">Как производится оплата?</h3>
-              <i class="fas fa-plus faq-icon text-primary flex-shrink-0"></i>
-            </div>
-            <div class="faq-answer px-6 pb-0">
+          <div class="glass-card rounded-2xl fade-in faq-item">
+            <h3 class="font-semibold">
+              <button
+                type="button"
+                class="faq-toggle p-6"
+                aria-expanded="false"
+                aria-controls="faq-answer-3"
+              >
+                <span class="pr-4">Как производится оплата?</span>
+                <i
+                  class="fas fa-plus faq-icon text-primary flex-shrink-0"
+                  aria-hidden="true"
+                ></i>
+              </button>
+            </h3>
+            <div id="faq-answer-3" class="faq-answer px-6 pb-0" hidden>
               <p class="text-gray-400 text-sm leading-relaxed pb-6">
-                50% предоплаты перед началом работы, 50% после завершения и
-                утверждения сайта. Принимаем банковские переводы. Все условия
-                прописаны в договоре.
+                50% предоплаты перед началом работы, 50% после завершения и утверждения
+                сайта. Принимаем банковские переводы. Все условия прописаны в договоре.
               </p>
             </div>
           </div>
 
           <!-- FAQ 4 -->
-          <div
-            class="glass-card rounded-2xl fade-in"
-            style="cursor: pointer"
-            onclick="toggleFaq(this)"
-          >
-            <div class="flex items-center justify-between p-6">
-              <h3 class="font-semibold pr-4">
-                Будет ли сайт работать на телефоне?
-              </h3>
-              <i class="fas fa-plus faq-icon text-primary flex-shrink-0"></i>
-            </div>
-            <div class="faq-answer px-6 pb-0">
+          <div class="glass-card rounded-2xl fade-in faq-item">
+            <h3 class="font-semibold">
+              <button
+                type="button"
+                class="faq-toggle p-6"
+                aria-expanded="false"
+                aria-controls="faq-answer-4"
+              >
+                <span class="pr-4">Будет ли сайт работать на телефоне?</span>
+                <i
+                  class="fas fa-plus faq-icon text-primary flex-shrink-0"
+                  aria-hidden="true"
+                ></i>
+              </button>
+            </h3>
+            <div id="faq-answer-4" class="faq-answer px-6 pb-0" hidden>
               <p class="text-gray-400 text-sm leading-relaxed pb-6">
-                Да. Все наши сайты полностью адаптивны и отлично выглядят на
-                телефонах, планшетах, ноутбуках и компьютерах. Mobile-first —
-                наш стандарт.
+                Да. Все наши сайты полностью адаптивны и отлично выглядят на телефонах,
+                планшетах, ноутбуках и компьютерах. Mobile-first — наш стандарт.
               </p>
             </div>
           </div>
 
           <!-- FAQ 5 -->
-          <div
-            class="glass-card rounded-2xl fade-in"
-            style="cursor: pointer"
-            onclick="toggleFaq(this)"
-          >
-            <div class="flex items-center justify-between p-6">
-              <h3 class="font-semibold pr-4">Что значит "раунд правок"?</h3>
-              <i class="fas fa-plus faq-icon text-primary flex-shrink-0"></i>
-            </div>
-            <div class="faq-answer px-6 pb-0">
+          <div class="glass-card rounded-2xl fade-in faq-item">
+            <h3 class="font-semibold">
+              <button
+                type="button"
+                class="faq-toggle p-6"
+                aria-expanded="false"
+                aria-controls="faq-answer-5"
+              >
+                <span class="pr-4">Что значит «раунд правок»?</span>
+                <i
+                  class="fas fa-plus faq-icon text-primary flex-shrink-0"
+                  aria-hidden="true"
+                ></i>
+              </button>
+            </h3>
+            <div id="faq-answer-5" class="faq-answer px-6 pb-0" hidden>
               <p class="text-gray-400 text-sm leading-relaxed pb-6">
-                Мы бесплатно исправляем мелкие ошибки, меняем тексты, обновляем
-                контакты и редактируем элементы. Это не включает создание новых
-                страниц или крупные изменения дизайна.
+                Мы бесплатно исправляем мелкие ошибки, меняем тексты, обновляем контакты
+                и редактируем элементы. Это не включает создание новых страниц или
+                крупные изменения дизайна.
               </p>
             </div>
           </div>
 
           <!-- FAQ 6 -->
-          <div
-            class="glass-card rounded-2xl fade-in"
-            style="cursor: pointer"
-            onclick="toggleFaq(this)"
-          >
-            <div class="flex items-center justify-between p-6">
-              <h3 class="font-semibold pr-4">
-                Что если мне не понравится дизайн?
-              </h3>
-              <i class="fas fa-plus faq-icon text-primary flex-shrink-0"></i>
-            </div>
-            <div class="faq-answer px-6 pb-0">
+          <div class="glass-card rounded-2xl fade-in faq-item">
+            <h3 class="font-semibold">
+              <button
+                type="button"
+                class="faq-toggle p-6"
+                aria-expanded="false"
+                aria-controls="faq-answer-6"
+              >
+                <span class="pr-4">Что если мне не понравится дизайн?</span>
+                <i
+                  class="fas fa-plus faq-icon text-primary flex-shrink-0"
+                  aria-hidden="true"
+                ></i>
+              </button>
+            </h3>
+            <div id="faq-answer-6" class="faq-answer px-6 pb-0" hidden>
               <p class="text-gray-400 text-sm leading-relaxed pb-6">
-                Ваше удовлетворение — наш приоритет. На этапе дизайна мы
-                работаем вместе над стилем до начала кодинга. Вы видите макет и
-                утверждаете его. Если что-то не устраивает, вносим правки до
-                идеала.
+                Ваше удовлетворение — наш приоритет. На этапе дизайна мы работаем вместе
+                над стилем до начала кодинга. Вы видите макет и утверждаете его. Если
+                что-то не устраивает, вносим правки до идеала.
               </p>
             </div>
           </div>
 
           <!-- FAQ 7 -->
-          <div
-            class="glass-card rounded-2xl fade-in"
-            style="cursor: pointer"
-            onclick="toggleFaq(this)"
-          >
-            <div class="flex items-center justify-between p-6">
-              <h3 class="font-semibold pr-4">
-                Нужен ли мне свой домен и хостинг?
-              </h3>
-              <i class="fas fa-plus faq-icon text-primary flex-shrink-0"></i>
-            </div>
-            <div class="faq-answer px-6 pb-0">
+          <div class="glass-card rounded-2xl fade-in faq-item">
+            <h3 class="font-semibold">
+              <button
+                type="button"
+                class="faq-toggle p-6"
+                aria-expanded="false"
+                aria-controls="faq-answer-7"
+              >
+                <span class="pr-4">Нужен ли мне свой домен и хостинг?</span>
+                <i
+                  class="fas fa-plus faq-icon text-primary flex-shrink-0"
+                  aria-hidden="true"
+                ></i>
+              </button>
+            </h3>
+            <div id="faq-answer-7" class="faq-answer px-6 pb-0" hidden>
               <p class="text-gray-400 text-sm leading-relaxed pb-6">
-                Мы помогаем выбрать и зарегистрировать домен и хостинг.
-                Рекомендуем надёжных и недорогих провайдеров. Всю техническую
-                настройку (DNS, SSL, развёртывание) берём на себя — вам не нужно
-                об этом беспокоиться.
+                Мы помогаем выбрать и зарегистрировать домен и хостинг. Рекомендуем
+                надёжных и недорогих провайдеров. Всю техническую настройку (DNS, SSL,
+                развёртывание) берём на себя — вам не нужно об этом беспокоиться.
               </p>
             </div>
           </div>
 
           <!-- FAQ 8 -->
-          <div
-            class="glass-card rounded-2xl fade-in"
-            style="cursor: pointer"
-            onclick="toggleFaq(this)"
-          >
-            <div class="flex items-center justify-between p-6">
-              <h3 class="font-semibold pr-4">
-                Смогу ли я редактировать сайт сам?
-              </h3>
-              <i class="fas fa-plus faq-icon text-primary flex-shrink-0"></i>
-            </div>
-            <div class="faq-answer px-6 pb-0">
+          <div class="glass-card rounded-2xl fade-in faq-item">
+            <h3 class="font-semibold">
+              <button
+                type="button"
+                class="faq-toggle p-6"
+                aria-expanded="false"
+                aria-controls="faq-answer-8"
+              >
+                <span class="pr-4">Смогу ли я редактировать сайт сам?</span>
+                <i
+                  class="fas fa-plus faq-icon text-primary flex-shrink-0"
+                  aria-hidden="true"
+                ></i>
+              </button>
+            </h3>
+            <div id="faq-answer-8" class="faq-answer px-6 pb-0" hidden>
               <p class="text-gray-400 text-sm leading-relaxed pb-6">
                 Да, если сайт на WordPress. Для HTML/CSS-сайтов мы даём краткое
                 руководство по простым изменениям. Также можем настроить панель
@@ -1432,7 +1446,7 @@
                   <i class="fas fa-envelope w-8 h-8 text-primary"></i>
                 </div>
                 <div>
-                  <div class="text-sm text-gray-500">Электронная почта</div>
+                  <div class="text-sm text-gray-400">Электронная почта</div>
                   <a
                     href="mailto:contact@ixelab.tech"
                     class="text-white hover:text-primary transition-colors"
@@ -1447,7 +1461,7 @@
                   <i class="fab fa-whatsapp text-primary"></i>
                 </div>
                 <div>
-                  <div class="text-sm text-gray-500">WhatsApp</div>
+                  <div class="text-sm text-gray-400">WhatsApp</div>
                   <a
                     href="tel:+79818635525"
                     class="text-white hover:text-primary transition-colors"
@@ -1462,7 +1476,7 @@
                   <i class="fas fa-map-marker-alt text-primary"></i>
                 </div>
                 <div>
-                  <div class="text-sm text-gray-500">Местоположение</div>
+                  <div class="text-sm text-gray-400">Местоположение</div>
                   <span class="text-white"
                     >100% удалённо. Работаем с клиентами по всему миру.</span
                   >
@@ -1475,7 +1489,7 @@
                   <i class="fas fa-clock text-primary"></i>
                 </div>
                 <div>
-                  <div class="text-sm text-gray-500">Время ответа</div>
+                  <div class="text-sm text-gray-400">Время ответа</div>
                   <span class="text-white">Не более 24 часов</span>
                 </div>
               </div>
@@ -1483,7 +1497,7 @@
 
             <!-- Social Links -->
             <div class="mt-10">
-              <p class="text-sm text-gray-500 mb-4">
+              <p class="text-sm text-gray-400 mb-4">
                 Познакомьтесь с основателем IxeLab
               </p>
               <div class="flex gap-3">
@@ -1491,17 +1505,19 @@
                   href="https://github.com/agustinpena"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="w-10 h-10 rounded-lg glass flex items-center justify-center text-gray-400 hover:text-primary hover:border-primary/30 transition-all"
+                  class="w-10 h-10 rounded-lg glass flex items-center justify-center text-gray-400 hover:text-primary hover:border-primary/30 transition-all touch-target"
+                  aria-label="GitHub основателя IxeLab (открывается в новой вкладке)"
                 >
-                  <i class="fab fa-github"></i>
+                  <i class="fab fa-github" aria-hidden="true"></i>
                 </a>
                 <a
                   href="https://linkedin.com/in/agustinpena"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="w-10 h-10 rounded-lg glass flex items-center justify-center text-gray-400 hover:text-primary hover:border-primary/30 transition-all"
+                  class="w-10 h-10 rounded-lg glass flex items-center justify-center text-gray-400 hover:text-primary hover:border-primary/30 transition-all touch-target"
+                  aria-label="LinkedIn основателя IxeLab (открывается в новой вкладке)"
                 >
-                  <i class="fab fa-linkedin-in"></i>
+                  <i class="fab fa-linkedin-in" aria-hidden="true"></i>
                 </a>
               </div>
             </div>
@@ -1513,6 +1529,7 @@
               class="glass-card rounded-2xl p-8"
               action="https://formspree.io/f/mykqlyen"
               method="POST"
+              aria-label="Форма обратной связи"
             >
               <div class="grid sm:grid-cols-2 gap-6 mb-6">
                 <div>
@@ -1528,7 +1545,7 @@
                     autocomplete="given-name"
                     required
                     placeholder="Иван"
-                    class="w-full px-4 py-3 rounded-xl bg-dark-800 border border-dark-600 text-white placeholder-gray-500 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all"
+                    class="w-full px-4 py-3 rounded-xl bg-dark-800 border border-dark-600 text-white placeholder-gray-500 focus:border-primary focus:ring-1 focus:ring-primary transition-all"
                   />
                 </div>
                 <div>
@@ -1544,7 +1561,7 @@
                     autocomplete="family-name"
                     required
                     placeholder="Смирнов"
-                    class="w-full px-4 py-3 rounded-xl bg-dark-800 border border-dark-600 text-white placeholder-gray-500 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all"
+                    class="w-full px-4 py-3 rounded-xl bg-dark-800 border border-dark-600 text-white placeholder-gray-500 focus:border-primary focus:ring-1 focus:ring-primary transition-all"
                   />
                 </div>
               </div>
@@ -1562,7 +1579,7 @@
                   autocomplete="email"
                   required
                   placeholder="ivan@example.com"
-                  class="w-full px-4 py-3 rounded-xl bg-dark-800 border border-dark-600 text-white placeholder-gray-500 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all"
+                  class="w-full px-4 py-3 rounded-xl bg-dark-800 border border-dark-600 text-white placeholder-gray-500 focus:border-primary focus:ring-1 focus:ring-primary transition-all"
                 />
               </div>
 
@@ -1576,7 +1593,7 @@
                   id="servicio"
                   name="servicio"
                   autocomplete="off"
-                  class="w-full px-4 py-3 rounded-xl bg-dark-800 border border-dark-600 text-white focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all appearance-none cursor-pointer"
+                  class="w-full px-4 py-3 rounded-xl bg-dark-800 border border-dark-600 text-white focus:border-primary focus:ring-1 focus:ring-primary transition-all appearance-none cursor-pointer"
                 >
                   <option value="" disabled selected>Выберите услугу</option>
                   <option>Сайт-визитка</option>
@@ -1601,7 +1618,7 @@
                   autocomplete="off"
                   required
                   placeholder="Опишите ваш бизнес, цели и требования..."
-                  class="w-full px-4 py-3 rounded-xl bg-dark-800 border border-dark-600 text-white placeholder-gray-500 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all resize-none"
+                  class="w-full px-4 py-3 rounded-xl bg-dark-800 border border-dark-600 text-white placeholder-gray-500 focus:border-primary focus:ring-1 focus:ring-primary transition-all resize-none"
                 ></textarea>
               </div>
 
@@ -1610,9 +1627,16 @@
                 class="btn-primary w-full flex items-center justify-center gap-2 px-8 py-4 bg-primary hover:bg-accent text-dark-900 font-bold rounded-xl text-lg hover:shadow-lg hover:shadow-primary/30 transition-all"
               >
                 Отправить сообщение
-                <i class="fas fa-envelope"></i>
+                <i class="fas fa-envelope" aria-hidden="true"></i>
               </button>
-              <p class="text-xs text-gray-500 mt-4 text-center">
+              <p
+                id="form-status"
+                class="form-status text-sm mt-3 text-center"
+                role="status"
+                aria-live="polite"
+                aria-atomic="true"
+              ></p>
+              <p class="text-xs text-gray-400 mt-4 text-center">
                 Ответ в течение 24 часов.
               </p>
             </form>
@@ -1620,6 +1644,7 @@
         </div>
       </div>
     </section>
+    </main>
 
     <!-- ==================== FOOTER ==================== -->
     <footer class="border-t border-dark-600/50 py-12">
@@ -1627,10 +1652,10 @@
         <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-10">
           <!-- Brand -->
           <div class="sm:col-span-2 lg:col-span-1">
-            <a href="#hero" class="flex items-center gap-2 mb-4">
+            <a href="#hero" class="flex items-center gap-2 mb-4 touch-target">
               <img
                 src="/assets/images/logo.svg"
-                alt="Ixelab"
+                alt="Логотип IxeLab"
                 class="h-8 object-contain"
               />
               <span class="text-4xl font-bold tracking-tight"
@@ -1646,17 +1671,19 @@
                 href="https://github.com/agustinpena"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="w-9 h-9 rounded-lg bg-dark-700 hover:bg-dark-600 flex items-center justify-center text-gray-400 hover:text-primary transition-all"
+                class="w-9 h-9 rounded-lg bg-dark-700 hover:bg-dark-600 flex items-center justify-center text-gray-400 hover:text-primary transition-all touch-target"
+                aria-label="GitHub основателя IxeLab (открывается в новой вкладке)"
               >
-                <i class="fab fa-github"></i>
+                <i class="fab fa-github" aria-hidden="true"></i>
               </a>
               <a
                 href="https://linkedin.com/in/agustinpena"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="w-9 h-9 rounded-lg bg-dark-700 hover:bg-dark-600 flex items-center justify-center text-gray-400 hover:text-primary transition-all"
+                class="w-9 h-9 rounded-lg bg-dark-700 hover:bg-dark-600 flex items-center justify-center text-gray-400 hover:text-primary transition-all touch-target"
+                aria-label="LinkedIn основателя IxeLab (открывается в новой вкладке)"
               >
-                <i class="fab fa-linkedin-in"></i>
+                <i class="fab fa-linkedin-in" aria-hidden="true"></i>
               </a>
             </div>
           </div>
@@ -1724,9 +1751,7 @@
 
           <!-- Legal -->
           <div>
-            <a href="/ru/legal.html">
-              <h3 class="font-semibold mb-4">Юридическая информация</h3>
-            </a>
+            <h3 class="font-semibold mb-4">Юридическая информация</h3>
             <ul class="space-y-2 text-sm text-gray-400">
               <li>
                 <a
@@ -1757,10 +1782,10 @@
         <div
           class="border-t border-dark-600/50 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4"
         >
-          <p class="text-sm text-gray-500">
+          <p class="text-sm text-gray-400">
             &copy; 2026 IxeLab. ВСЕ ПРАВА ЗАЩИЩЕНЫ.
           </p>
-          <p class="text-sm text-gray-500">
+          <p class="text-sm text-gray-400">
             Сделано с преданностью для роста вашего бизнеса.
           </p>
         </div>
@@ -1770,11 +1795,13 @@
     <!-- ==================== BACK TO TOP BUTTON ==================== -->
     <button
       id="back-to-top"
-      onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+      type="button"
       class="fixed bottom-6 right-6 w-12 h-12 rounded-xl bg-primary hover:bg-accent text-dark-900 flex items-center justify-center shadow-lg shadow-primary/20 hover:shadow-primary/40 transition-all z-40 opacity-0 translate-y-4 pointer-events-none"
-      aria-label="Back to top"
+      aria-label="Наверх"
+      tabindex="-1"
+      aria-hidden="true"
     >
-      <i class="fas fa-arrow-up"></i>
+      <i class="fas fa-arrow-up" aria-hidden="true"></i>
     </button>
 
     <!-- ==================== JAVASCRIPT ==================== -->

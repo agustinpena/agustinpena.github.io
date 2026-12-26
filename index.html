@@ -49,6 +49,8 @@
     />
   </head>
   <body class="grid-bg">
+    <a href="#main" class="skip-link">Saltar al contenido principal</a>
+
     <!-- ==================== NAVIGATION ==================== -->
     <nav
       id="navbar"
@@ -60,7 +62,7 @@
             <!-- Logo image-->
             <img
               src="/assets/images/logo.svg"
-              alt="IxeLab logo"
+              alt="Logo de IxeLab"
               class="w-9 h-9 object-contain group-hover:shadow-lg group-hover:shadow-primary/30 transition-shadow"
             />
             <span class="text-4xl font-bold tracking-tight leading-[36px]"
@@ -127,10 +129,13 @@
           <!-- Mobile Menu Button -->
           <button
             id="menu-btn"
-            class="lg:hidden text-gray-300 hover:text-white p-2"
-            aria-label="Open menu"
+            type="button"
+            class="lg:hidden text-gray-300 hover:text-white touch-target"
+            aria-label="Abrir menú"
+            aria-controls="mobile-menu"
+            aria-expanded="false"
           >
-            <i class="fas fa-bars"></i>
+            <i class="fas fa-bars" aria-hidden="true"></i>
           </button>
         </div>
       </div>
@@ -140,13 +145,18 @@
     <div
       id="menu-overlay"
       class="fixed inset-0 bg-dark-900/80 backdrop-blur-sm z-50 hidden"
-      onclick="closeMobileMenu()"
+      aria-hidden="true"
     ></div>
 
     <!-- Mobile Menu -->
     <div
       id="mobile-menu"
       class="mobile-menu fixed top-0 right-0 bottom-0 w-72 bg-dark-800 z-50 shadow-2xl"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Menú de navegación"
+      aria-hidden="true"
+      inert
     >
       <div
         class="flex items-center justify-between p-4 border-b border-dark-600"
@@ -154,7 +164,7 @@
         <div class="flex items-center gap-2">
           <img
             src="/assets/images/logo.svg"
-            alt="IxeLab logo"
+            alt="Logo de IxeLab"
             class="w-8 h-8 object-contain"
           />
           <span class="text-4xl font-bold leading-[32px]"
@@ -162,52 +172,47 @@
           >
         </div>
         <button
-          onclick="closeMobileMenu()"
-          class="text-gray-400 hover:text-white p-1"
-          aria-label="Close menu"
+          id="menu-close"
+          type="button"
+          class="text-gray-400 hover:text-white touch-target"
+          aria-label="Cerrar menú"
         >
-          <i class="fas fa-times"></i>
+          <i class="fas fa-times" aria-hidden="true"></i>
         </button>
       </div>
       <div class="p-4 flex flex-col gap-1">
         <a
           href="#services"
-          onclick="closeMobileMenu()"
           class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-300 hover:text-white hover:bg-dark-600 transition-all"
         >
           <i class="fas fa-th-large text-primary"></i> Servicios
         </a>
         <a
           href="#about"
-          onclick="closeMobileMenu()"
           class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-300 hover:text-white hover:bg-dark-600 transition-all"
         >
           <i class="fas fa-user text-primary"></i> Sobre IxeLab
         </a>
         <a
           href="#process"
-          onclick="closeMobileMenu()"
           class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-300 hover:text-white hover:bg-dark-600 transition-all"
         >
           <i class="fas fa-code-branch text-primary"></i> Proceso
         </a>
         <a
           href="#portfolio"
-          onclick="closeMobileMenu()"
           class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-300 hover:text-white hover:bg-dark-600 transition-all"
         >
           <i class="fas fa-folder-open text-primary"></i> Portafolio
         </a>
         <a
           href="#pricing"
-          onclick="closeMobileMenu()"
           class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-300 hover:text-white hover:bg-dark-600 transition-all"
         >
           <i class="fas fa-tag text-primary"></i> Precios
         </a>
         <a
           href="#faq"
-          onclick="closeMobileMenu()"
           class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-300 hover:text-white hover:bg-dark-600 transition-all"
         >
           <i class="fas fa-question-circle text-primary"></i> Preguntas
@@ -216,7 +221,6 @@
 
         <a
           href="/ru/"
-          onclick="closeMobileMenu()"
           class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-300 hover:text-white hover:bg-dark-600 transition-all"
         >
           🇷🇺 Русский
@@ -224,7 +228,6 @@
 
         <a
           href="/en/"
-          onclick="closeMobileMenu()"
           class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-300 hover:text-white hover:bg-dark-600 transition-all"
         >
           🇺🇸 English
@@ -233,7 +236,6 @@
         <div class="mt-4 pt-4 border-t border-dark-600">
           <a
             href="#contact"
-            onclick="closeMobileMenu()"
             class="flex items-center justify-center gap-2 px-5 py-3 bg-primary hover:bg-accent text-dark-900 font-semibold rounded-lg transition-all w-full"
           >
             Contacto <i class="fas fa-arrow-right"></i>
@@ -242,6 +244,7 @@
       </div>
     </div>
 
+    <main id="main" tabindex="-1">
     <!-- ==================== HERO SECTION ==================== -->
     <section
       id="hero"
@@ -311,9 +314,9 @@
                   class="text-3xl font-bold text-white stat-number"
                   data-target="50"
                 >
-                  0
+                  50+
                 </div>
-                <div class="text-sm text-gray-500 mt-1">
+                <div class="text-sm text-gray-400 mt-1">
                   Proyectos Completados
                 </div>
               </div>
@@ -322,10 +325,10 @@
                   class="text-3xl font-bold text-white stat-number"
                   data-target="100"
                 >
-                  0
+                  100%
                 </div>
-                <div class="text-sm text-gray-500 mt-1 flex items-center gap-1">
-                  % Satisfacción
+                <div class="text-sm text-gray-400 mt-1 flex items-center gap-1">
+                  Satisfacción
                 </div>
               </div>
               <div>
@@ -333,9 +336,9 @@
                   class="text-3xl font-bold text-white stat-number"
                   data-target="5"
                 >
-                  0
+                  5+
                 </div>
-                <div class="text-sm text-gray-500 mt-1">
+                <div class="text-sm text-gray-400 mt-1">
                   Años de Experiencia
                 </div>
               </div>
@@ -351,7 +354,7 @@
                   <div class="w-3 h-3 rounded-full bg-red-500"></div>
                   <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
                   <div class="w-3 h-3 rounded-full bg-green-500"></div>
-                  <span class="ml-2 text-xs text-gray-500 font-mono"
+                  <span class="ml-2 text-xs text-gray-400 font-mono"
                     >index.html</span
                   >
                 </div>
@@ -359,46 +362,46 @@
                   class="code-block p-4 text-sm leading-relaxed overflow-hidden"
                 >
                   <div>
-                    <span class="text-gray-500">&lt;</span
+                    <span class="text-gray-400">&lt;</span
                     ><span class="text-pink-400">div</span>
                     <span class="text-yellow-300">class</span
-                    ><span class="text-gray-500">=</span
+                    ><span class="text-gray-400">=</span
                     ><span class="text-green-400">"business"</span
-                    ><span class="text-gray-500">&gt;</span>
+                    ><span class="text-gray-400">&gt;</span>
                   </div>
                   <div class="ml-4">
-                    <span class="text-gray-500">&lt;</span
+                    <span class="text-gray-400">&lt;</span
                     ><span class="text-pink-400">h1</span
-                    ><span class="text-gray-500">&gt;</span
+                    ><span class="text-gray-400">&gt;</span
                     ><span class="text-white">Your Brand Online</span
-                    ><span class="text-gray-500">&lt;/</span
+                    ><span class="text-gray-400">&lt;/</span
                     ><span class="text-pink-400">h1</span
-                    ><span class="text-gray-500">&gt;</span>
+                    ><span class="text-gray-400">&gt;</span>
                   </div>
                   <div class="ml-4">
-                    <span class="text-gray-500">&lt;</span
+                    <span class="text-gray-400">&lt;</span
                     ><span class="text-pink-400">p</span
-                    ><span class="text-gray-500">&gt;</span
+                    ><span class="text-gray-400">&gt;</span
                     ><span class="text-cyan-300">Beautiful & Fast</span
-                    ><span class="text-gray-500">&lt;/</span
+                    ><span class="text-gray-400">&lt;/</span
                     ><span class="text-pink-400">p</span
-                    ><span class="text-gray-500">&gt;</span>
+                    ><span class="text-gray-400">&gt;</span>
                   </div>
                   <div>
-                    <span class="text-gray-500">&lt;/</span
+                    <span class="text-gray-400">&lt;/</span
                     ><span class="text-pink-400">div</span
-                    ><span class="text-gray-500">&gt;</span>
+                    ><span class="text-gray-400">&gt;</span>
                   </div>
                   <div class="mt-2">
-                    <span class="text-gray-500">✓</span>
+                    <span class="text-gray-400">✓</span>
                     <span class="text-gray-400">Responsive Design</span>
                   </div>
                   <div>
-                    <span class="text-gray-500">✓</span>
+                    <span class="text-gray-400">✓</span>
                     <span class="text-gray-400">SEO Optimized</span>
                   </div>
                   <div>
-                    <span class="text-gray-500">✓</span>
+                    <span class="text-gray-400">✓</span>
                     <span class="text-gray-400">Lightning Fast</span>
                   </div>
                   <div>
@@ -584,7 +587,11 @@
             <div class="glass rounded-2xl p-1 glow-blue">
               <img
                 src="/assets/images/main/about_me.jpg"
-                alt="Developer workspace"
+                alt="Espacio de trabajo de un desarrollador web"
+                width="800"
+                height="533"
+                loading="lazy"
+                decoding="async"
                 class="rounded-xl w-full object-cover"
               />
             </div>
@@ -641,7 +648,6 @@
               una presencia digital profesional sin complicaciones ni costos
               desorbitados.
             </p>
-            <!-- <p class="text-gray-400 leading-relaxed mb-8"> -->
             <p class="text-gray-400 text-lg leading-relaxed mb-6">
               Somos un equipo pequeño pero altamente comprometido. Nos
               especializamos en HTML, CSS y JavaScript, y trabajamos con un
@@ -819,59 +825,59 @@
           </p>
         </div>
 
-        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="portfolio-grid">
           <!-- Project 1 -->
           <a
             href="projects/cafe/"
             target="_blank"
             rel="noopener noreferrer"
-            class="work-card glass-card rounded-2xl overflow-hidden group fade-in no-underline"
+            class="work-card portfolio-card glass-card rounded-2xl overflow-hidden group fade-in no-underline"
           >
-            <div
-              class="portfolio-card glass-card rounded-2xl overflow-hidden group fade-in"
-            >
-              <div class="relative overflow-hidden">
-                <img
-                  src="/assets/images/main/cafe.jpg"
-                  alt="Sitio web para Restaurante"
-                  class="w-full h-52 object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-                <div
-                  class="portfolio-overlay absolute inset-0 bg-dark-900/80 flex items-center justify-center"
-                >
-                  <div class="flex gap-3">
-                    <span
-                      class="px-3 py-1 rounded-full glass text-xs text-primary"
-                      >HTML</span
-                    >
-                    <span
-                      class="px-3 py-1 rounded-full glass text-xs text-primary"
-                      >CSS</span
-                    >
-                    <span
-                      class="px-3 py-1 rounded-full glass text-xs text-primary"
-                      >JS</span
-                    >
-                  </div>
+            <div class="relative overflow-hidden">
+              <img
+                src="/assets/images/main/cafe.jpg"
+                alt="Vista del sitio web de Aroma Café"
+                width="800"
+                height="450"
+                loading="lazy"
+                decoding="async"
+                class="w-full h-52 object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <div
+                class="portfolio-overlay absolute inset-0 bg-dark-900/80 flex items-center justify-center"
+              >
+                <div class="flex gap-3">
+                  <span
+                    class="px-3 py-1 rounded-full glass text-xs text-primary"
+                    >HTML</span
+                  >
+                  <span
+                    class="px-3 py-1 rounded-full glass text-xs text-primary"
+                    >CSS</span
+                  >
+                  <span
+                    class="px-3 py-1 rounded-full glass text-xs text-primary"
+                    >JS</span
+                  >
                 </div>
               </div>
-              <div class="p-6">
-                <h3 class="text-lg font-bold mb-2">Aroma Café</h3>
-                <p class="text-gray-400 text-sm mb-4">
-                  Sitio web one-page para cafetería con diseño acogedor, menú
-                  digital, testimonios de clientes y sistema de reservas
-                  integrado. Totalmente responsivo y con microinteracciones que
-                  mejoran la experiencia del usuario.
-                </p>
-                <div class="flex items-center justify-between">
-                  <span
-                    class="text-xs text-primary font-mono uppercase tracking-wider"
-                    >Restaurante</span
-                  >
-                  <i
-                    class="fas fa-external-link-alt text-gray-500 group-hover:text-primary transition-colors"
-                  ></i>
-                </div>
+            </div>
+            <div class="p-6">
+              <h3 class="text-lg font-bold mb-2">Aroma Café</h3>
+              <p class="text-gray-400 text-sm mb-4">
+                Sitio web one-page para cafetería con diseño acogedor, menú
+                digital, testimonios de clientes y sistema de reservas
+                integrado. Totalmente responsivo y con microinteracciones que
+                mejoran la experiencia del usuario.
+              </p>
+              <div class="flex items-center justify-between">
+                <span
+                  class="text-xs text-primary font-mono uppercase tracking-wider"
+                  >Restaurante</span
+                >
+                <i
+                  class="fas fa-external-link-alt text-gray-400 group-hover:text-primary transition-colors"
+                ></i>
               </div>
             </div>
           </a>
@@ -881,51 +887,51 @@
             href="projects/music/"
             target="_blank"
             rel="noopener noreferrer"
-            class="work-card glass-card rounded-2xl overflow-hidden group fade-in no-underline"
+            class="work-card portfolio-card glass-card rounded-2xl overflow-hidden group fade-in no-underline"
           >
-            <div
-              class="portfolio-card glass-card rounded-2xl overflow-hidden group fade-in"
-            >
-              <div class="relative overflow-hidden">
-                <img
-                  src="/assets/images/main/piano.jpg"
-                  alt="Sitio Web para Músico"
-                  class="w-full h-52 object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-                <div
-                  class="portfolio-overlay absolute inset-0 bg-dark-900/80 flex items-center justify-center"
-                >
-                  <div class="flex gap-3">
-                    <span
-                      class="px-3 py-1 rounded-full glass text-xs text-primary"
-                      >HTML</span
-                    >
-                    <span
-                      class="px-3 py-1 rounded-full glass text-xs text-primary"
-                      >CSS</span
-                    >
-                  </div>
+            <div class="relative overflow-hidden">
+              <img
+                src="/assets/images/main/piano.jpg"
+                alt="Vista del sitio web del pianista Alberto Méndez"
+                width="800"
+                height="450"
+                loading="lazy"
+                decoding="async"
+                class="w-full h-52 object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <div
+                class="portfolio-overlay absolute inset-0 bg-dark-900/80 flex items-center justify-center"
+              >
+                <div class="flex gap-3">
+                  <span
+                    class="px-3 py-1 rounded-full glass text-xs text-primary"
+                    >HTML</span
+                  >
+                  <span
+                    class="px-3 py-1 rounded-full glass text-xs text-primary"
+                    >CSS</span
+                  >
                 </div>
               </div>
-              <div class="p-6">
-                <h3 class="text-lg font-bold mb-2">
-                  Alberto Méndez ✨ Pianista
-                </h3>
-                <p class="text-gray-400 text-sm mb-4">
-                  Sitio web para pianista y compositor con biografía, catálogo
-                  de composiciones, videoteca de conciertos, calendario de
-                  eventos, galería fotográfica y formulario de contacto. Diseño
-                  oscuro, elegante y completamente responsivo.
-                </p>
-                <div class="flex items-center justify-between">
-                  <span
-                    class="text-xs text-primary font-mono uppercase tracking-wider"
-                    >Arte</span
-                  >
-                  <i
-                    class="fas fa-external-link-alt text-gray-500 group-hover:text-primary transition-colors"
-                  ></i>
-                </div>
+            </div>
+            <div class="p-6">
+              <h3 class="text-lg font-bold mb-2">
+                Alberto Méndez ✨ Pianista
+              </h3>
+              <p class="text-gray-400 text-sm mb-4">
+                Sitio web para pianista y compositor con biografía, catálogo
+                de composiciones, videoteca de conciertos, calendario de
+                eventos, galería fotográfica y formulario de contacto. Diseño
+                oscuro, elegante y completamente responsivo.
+              </p>
+              <div class="flex items-center justify-between">
+                <span
+                  class="text-xs text-primary font-mono uppercase tracking-wider"
+                  >Arte</span
+                >
+                <i
+                  class="fas fa-external-link-alt text-gray-400 group-hover:text-primary transition-colors"
+                ></i>
               </div>
             </div>
           </a>
@@ -936,53 +942,110 @@
             href="projects/gym/"
             target="_blank"
             rel="noopener noreferrer"
-            class="work-card glass-card rounded-2xl overflow-hidden group fade-in no-underline"
+            class="work-card portfolio-card glass-card rounded-2xl overflow-hidden group fade-in no-underline"
           >
-            <div
-              class="portfolio-card glass-card rounded-2xl overflow-hidden group fade-in"
-            >
-              <div class="relative overflow-hidden">
-                <img
-                  src="/assets/images/main/gym.jpg"
-                  alt="Sito web para gimnasio"
-                  class="w-full h-52 object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-                <div
-                  class="portfolio-overlay absolute inset-0 bg-dark-900/80 flex items-center justify-center"
-                >
-                  <div class="flex gap-3">
-                    <span
-                      class="px-3 py-1 rounded-full glass text-xs text-primary"
-                      >HTML</span
-                    >
-                    <span
-                      class="px-3 py-1 rounded-full glass text-xs text-primary"
-                      >CSS</span
-                    >
-                    <span
-                      class="px-3 py-1 rounded-full glass text-xs text-primary"
-                      >JS</span
-                    >
-                  </div>
+            <div class="relative overflow-hidden">
+              <img
+                src="/assets/images/main/gym.jpg"
+                alt="Vista del sitio web del gimnasio Iron Forge"
+                width="800"
+                height="450"
+                loading="lazy"
+                decoding="async"
+                class="w-full h-52 object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <div
+                class="portfolio-overlay absolute inset-0 bg-dark-900/80 flex items-center justify-center"
+              >
+                <div class="flex gap-3">
+                  <span
+                    class="px-3 py-1 rounded-full glass text-xs text-primary"
+                    >HTML</span
+                  >
+                  <span
+                    class="px-3 py-1 rounded-full glass text-xs text-primary"
+                    >CSS</span
+                  >
+                  <span
+                    class="px-3 py-1 rounded-full glass text-xs text-primary"
+                    >JS</span
+                  >
                 </div>
               </div>
-              <div class="p-6">
-                <h3 class="text-lg font-bold mb-2">Gimnasio Iron Forge</h3>
-                <p class="text-gray-400 text-sm mb-4">
-                  Sitio web para gimnasio con catálogo de clases, perfiles de
-                  entrenadores certificados, planes de membresía, testimonios de
-                  clientes, galería de instalaciones y formulario de contacto.
-                  Diseño enérgico, moderno y completamente responsivo.
-                </p>
-                <div class="flex items-center justify-between">
+            </div>
+            <div class="p-6">
+              <h3 class="text-lg font-bold mb-2">Gimnasio Iron Forge</h3>
+              <p class="text-gray-400 text-sm mb-4">
+                Sitio web para gimnasio con catálogo de clases, perfiles de
+                entrenadores certificados, planes de membresía, testimonios de
+                clientes, galería de instalaciones y formulario de contacto.
+                Diseño enérgico, moderno y completamente responsivo.
+              </p>
+              <div class="flex items-center justify-between">
+                <span
+                  class="text-xs text-primary font-mono uppercase tracking-wider"
+                  >Ejercicio y Fitness</span
+                >
+                <i
+                  class="fas fa-external-link-alt text-gray-400 group-hover:text-primary transition-colors"
+                ></i>
+              </div>
+            </div>
+          </a>
+
+          <!-- Project 4 -->
+          <a
+            href="projects/kova/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="work-card portfolio-card glass-card rounded-2xl overflow-hidden group fade-in no-underline"
+          >
+            <div class="relative overflow-hidden">
+              <img
+                src="assets/images/main/kova.jpg"
+                alt="Vista del sitio web de Kova Audio M1"
+                width="800"
+                height="450"
+                loading="lazy"
+                decoding="async"
+                class="w-full h-52 object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <div
+                class="portfolio-overlay absolute inset-0 bg-dark-900/80 flex items-center justify-center"
+              >
+                <div class="flex gap-3">
                   <span
-                    class="text-xs text-primary font-mono uppercase tracking-wider"
-                    >Ejercicio y Fitness</span
+                    class="px-3 py-1 rounded-full glass text-xs text-primary"
+                    >HTML</span
                   >
-                  <i
-                    class="fas fa-external-link-alt text-gray-500 group-hover:text-primary transition-colors"
-                  ></i>
+                  <span
+                    class="px-3 py-1 rounded-full glass text-xs text-primary"
+                    >CSS</span
+                  >
+                  <span
+                    class="px-3 py-1 rounded-full glass text-xs text-primary"
+                    >JS</span
+                  >
                 </div>
+              </div>
+            </div>
+            <div class="p-6">
+              <h3 class="text-lg font-bold mb-2">Kova Audio M1</h3>
+              <p class="text-gray-400 text-sm mb-4">
+                Sitio web de producto para Kova Audio M1, un sintetizador de
+                bolsillo con cuerpo de aluminio mecanizado, tres motores de
+                sonido y 42 teclas sensibles a la velocidad. Incluye selector
+                interactivo de motores, ondas generadas al vuelo y flujo de
+                reserva.
+              </p>
+              <div class="flex items-center justify-between">
+                <span
+                  class="text-xs text-primary font-mono uppercase tracking-wider"
+                  >Audio y Tecnología</span
+                >
+                <i
+                  class="fas fa-external-link-alt text-gray-400 group-hover:text-primary transition-colors"
+                ></i>
               </div>
             </div>
           </a>
@@ -1159,85 +1222,9 @@
       </div>
     </section>
 
-    <!-- ==================== TESTIMONIALS SECTION ==================== -->
-
-    <!-- <section id="testimonials" class="py-20 lg:py-28 dot-bg">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center mb-16 fade-in">
-        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass text-sm text-primary mb-4">
-          <i class="fas fa-star"></i> Testimonials
-        </div>
-        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">
-          What my clients <span class="gradient-text">are saying</span>
-        </h2>
-        <p class="text-gray-400 max-w-2xl mx-auto text-lg">
-          Real feedback from real small business owners who trusted me with their online presence.
-        </p>
-      </div>
-
-      <div class="grid md:grid-cols-3 gap-6">
-
-        <div class="testimonial-card glass-card rounded-2xl p-8 fade-in">
-          <div class="flex items-center gap-1 mb-4">
-            <i class="fas fa-star text-yellow-400"></i>
-            <i class="fas fa-star text-yellow-400"></i>
-            <i class="fas fa-star text-yellow-400"></i>
-            <i class="fas fa-star text-yellow-400"></i>
-            <i class="fas fa-star text-yellow-400"></i>
-          </div>
-          <p class="text-gray-300 leading-relaxed mb-6">"Working with Ixe was a game-changer for our restaurant. Our new website looks incredible and we've seen a 40% increase in online reservations since launch. The process was smooth and communication was excellent."</p>
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center text-dark-900 font-bold text-sm">MR</div>
-            <div>
-              <div class="font-semibold text-sm">Marco Rossi</div>
-              <div class="text-xs text-gray-500">Owner, Bella Cucina</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="testimonial-card glass-card rounded-2xl p-8 fade-in">
-          <div class="flex items-center gap-1 mb-4">
-            <i class="fas fa-star text-yellow-400"></i>
-            <i class="fas fa-star text-yellow-400"></i>
-            <i class="fas fa-star text-yellow-400"></i>
-            <i class="fas fa-star text-yellow-400"></i>
-            <i class="fas fa-star text-yellow-400"></i>
-          </div>
-          <p class="text-gray-300 leading-relaxed mb-6">"I was worried about the cost and tech jargon, but Ixe made everything easy to understand. My spa's website is gorgeous and my clients love the booking system. Best investment I've made!"</p>
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-violet-400 to-purple-600 flex items-center justify-center text-white font-bold text-sm">SL</div>
-            <div>
-              <div class="font-semibold text-sm">Sarah Lin</div>
-              <div class="text-xs text-gray-500">Founder, Serenity Spa</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="testimonial-card glass-card rounded-2xl p-8 fade-in">
-          <div class="flex items-center gap-1 mb-4">
-            <i class="fas fa-star text-yellow-400"></i>
-            <i class="fas fa-star text-yellow-400"></i>
-            <i class="fas fa-star text-yellow-400"></i>
-            <i class="fas fa-star text-yellow-400"></i>
-            <i class="fas fa-star text-yellow-400"></i>
-          </div>
-          <p class="text-gray-300 leading-relaxed mb-6">"From concept to launch, the entire experience was seamless. The website perfectly captures our brand and has helped us attract larger projects. I genuinely couldn't be happier with the result."</p>
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-green-400 to-emerald-600 flex items-center justify-center text-white font-bold text-sm">JD</div>
-            <div>
-              <div class="font-semibold text-sm">James Dawson</div>
-              <div class="text-xs text-gray-500">CEO, BuildRight Co.</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section> -->
-
     <!-- ==================== FAQ SECTION ==================== -->
     <section id="faq" class="py-20 lg:py-28">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <!-- Cambié max-w-3xl a max-w-5xl -->
         <div class="text-center mb-16 fade-in">
           <div
             class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass text-sm text-primary mb-4"
@@ -1253,20 +1240,23 @@
         </div>
 
         <div class="grid md:grid-cols-2 gap-4">
-          <!-- Aquí está el cambio principal -->
           <!-- FAQ 1 -->
-          <div
-            class="glass-card rounded-2xl fade-in"
-            style="cursor: pointer"
-            onclick="toggleFaq(this)"
-          >
-            <div class="flex items-center justify-between p-6">
-              <h3 class="font-semibold pr-4">
-                ¿Cuánto tiempo lleva desarrollar un sitio web?
-              </h3>
-              <i class="fas fa-plus faq-icon text-primary flex-shrink-0"></i>
-            </div>
-            <div class="faq-answer px-6 pb-0">
+          <div class="glass-card rounded-2xl fade-in faq-item">
+            <h3 class="font-semibold">
+              <button
+                type="button"
+                class="faq-toggle p-6"
+                aria-expanded="false"
+                aria-controls="faq-answer-1"
+              >
+                <span class="pr-4">¿Cuánto tiempo lleva desarrollar un sitio web?</span>
+                <i
+                  class="fas fa-plus faq-icon text-primary flex-shrink-0"
+                  aria-hidden="true"
+                ></i>
+              </button>
+            </h3>
+            <div id="faq-answer-1" class="faq-answer px-6 pb-0" hidden>
               <p class="text-gray-400 text-sm leading-relaxed pb-6">
                 Una landing page — 3–5 días hábiles. Sitio de presentación o
                 institucional (3–5 páginas) — 5–7 días. Los plazos exactos los
@@ -1276,38 +1266,48 @@
           </div>
 
           <!-- FAQ 2 -->
-          <div
-            class="glass-card rounded-2xl fade-in"
-            style="cursor: pointer"
-            onclick="toggleFaq(this)"
-          >
-            <div class="flex items-center justify-between p-6">
-              <h3 class="font-semibold pr-4">
-                ¿Qué necesito proporcionar para empezar?
-              </h3>
-              <i class="fas fa-plus faq-icon text-primary flex-shrink-0"></i>
-            </div>
-            <div class="faq-answer px-6 pb-0">
+          <div class="glass-card rounded-2xl fade-in faq-item">
+            <h3 class="font-semibold">
+              <button
+                type="button"
+                class="faq-toggle p-6"
+                aria-expanded="false"
+                aria-controls="faq-answer-2"
+              >
+                <span class="pr-4">¿Qué necesito proporcionar para empezar?</span>
+                <i
+                  class="fas fa-plus faq-icon text-primary flex-shrink-0"
+                  aria-hidden="true"
+                ></i>
+              </button>
+            </h3>
+            <div id="faq-answer-2" class="faq-answer px-6 pb-0" hidden>
               <p class="text-gray-400 text-sm leading-relaxed pb-6">
                 Basta con una idea y un contacto. Le ayudamos a preparar textos,
                 fotos y logo. Si ya tiene materiales, genial. Si no, le ayudamos
-                con la estructura, recomiendamos fotos de stock y, si es
-                necesario, puedemos ayudarle a redactar.
+                con la estructura, recomendamos fotos de stock y, si es
+                necesario, podemos ayudarle a redactar.
               </p>
             </div>
           </div>
 
           <!-- FAQ 3 -->
-          <div
-            class="glass-card rounded-2xl fade-in"
-            style="cursor: pointer"
-            onclick="toggleFaq(this)"
-          >
-            <div class="flex items-center justify-between p-6">
-              <h3 class="font-semibold pr-4">¿Cómo se hace el pago?</h3>
-              <i class="fas fa-plus faq-icon text-primary flex-shrink-0"></i>
-            </div>
-            <div class="faq-answer px-6 pb-0">
+          <div class="glass-card rounded-2xl fade-in faq-item">
+            <h3 class="font-semibold">
+              <button
+                type="button"
+                class="faq-toggle p-6"
+                aria-expanded="false"
+                aria-controls="faq-answer-3"
+              >
+                <span class="pr-4">¿Cómo se hace el pago?</span>
+                <i
+                  class="fas fa-plus faq-icon text-primary flex-shrink-0"
+                  aria-hidden="true"
+                ></i>
+              </button>
+            </h3>
+            <div id="faq-answer-3" class="faq-answer px-6 pb-0" hidden>
               <p class="text-gray-400 text-sm leading-relaxed pb-6">
                 50% de anticipo antes de empezar, 50% al finalizar y aprobar el
                 sitio. Aceptamos transferencia bancaria o por datos de autónomo.
@@ -1317,18 +1317,22 @@
           </div>
 
           <!-- FAQ 4 -->
-          <div
-            class="glass-card rounded-2xl fade-in"
-            style="cursor: pointer"
-            onclick="toggleFaq(this)"
-          >
-            <div class="flex items-center justify-between p-6">
-              <h3 class="font-semibold pr-4">
-                ¿Funcionará el sitio web en el teléfono?
-              </h3>
-              <i class="fas fa-plus faq-icon text-primary flex-shrink-0"></i>
-            </div>
-            <div class="faq-answer px-6 pb-0">
+          <div class="glass-card rounded-2xl fade-in faq-item">
+            <h3 class="font-semibold">
+              <button
+                type="button"
+                class="faq-toggle p-6"
+                aria-expanded="false"
+                aria-controls="faq-answer-4"
+              >
+                <span class="pr-4">¿Funcionará el sitio web en el teléfono?</span>
+                <i
+                  class="fas fa-plus faq-icon text-primary flex-shrink-0"
+                  aria-hidden="true"
+                ></i>
+              </button>
+            </h3>
+            <div id="faq-answer-4" class="faq-answer px-6 pb-0" hidden>
               <p class="text-gray-400 text-sm leading-relaxed pb-6">
                 Sí. Todos los sitios que creamos son totalmente responsivos y se
                 ven bien en móviles, tabletas, portátiles y ordenadores.
@@ -1338,18 +1342,22 @@
           </div>
 
           <!-- FAQ 5 -->
-          <div
-            class="glass-card rounded-2xl fade-in"
-            style="cursor: pointer"
-            onclick="toggleFaq(this)"
-          >
-            <div class="flex items-center justify-between p-6">
-              <h3 class="font-semibold pr-4">
-                ¿Qué significa "ronda de ajustes o revisiones"?
-              </h3>
-              <i class="fas fa-plus faq-icon text-primary flex-shrink-0"></i>
-            </div>
-            <div class="faq-answer px-6 pb-0">
+          <div class="glass-card rounded-2xl fade-in faq-item">
+            <h3 class="font-semibold">
+              <button
+                type="button"
+                class="faq-toggle p-6"
+                aria-expanded="false"
+                aria-controls="faq-answer-5"
+              >
+                <span class="pr-4">¿Qué significa "ronda de ajustes o revisiones"?</span>
+                <i
+                  class="fas fa-plus faq-icon text-primary flex-shrink-0"
+                  aria-hidden="true"
+                ></i>
+              </button>
+            </h3>
+            <div id="faq-answer-5" class="faq-answer px-6 pb-0" hidden>
               <p class="text-gray-400 text-sm leading-relaxed pb-6">
                 Corregimos errores menores, cambios de textos, actualizamos
                 datos de contacto, editamos algunos elementos de forma gratuita.
@@ -1360,21 +1368,25 @@
           </div>
 
           <!-- FAQ 6 -->
-          <div
-            class="glass-card rounded-2xl fade-in"
-            style="cursor: pointer"
-            onclick="toggleFaq(this)"
-          >
-            <div class="flex items-center justify-between p-6">
-              <h3 class="font-semibold pr-4">
-                ¿Qué pasa si no me gusta el diseño?
-              </h3>
-              <i class="fas fa-plus faq-icon text-primary flex-shrink-0"></i>
-            </div>
-            <div class="faq-answer px-6 pb-0">
+          <div class="glass-card rounded-2xl fade-in faq-item">
+            <h3 class="font-semibold">
+              <button
+                type="button"
+                class="faq-toggle p-6"
+                aria-expanded="false"
+                aria-controls="faq-answer-6"
+              >
+                <span class="pr-4">¿Qué pasa si no me gusta el diseño?</span>
+                <i
+                  class="fas fa-plus faq-icon text-primary flex-shrink-0"
+                  aria-hidden="true"
+                ></i>
+              </button>
+            </h3>
+            <div id="faq-answer-6" class="faq-answer px-6 pb-0" hidden>
               <p class="text-gray-400 text-sm leading-relaxed pb-6">
                 Su satisfacción es nuestra prioridad. En la fase de diseño
-                trabajamos juntos en el estilo antes de escribir código. Ve ud
+                trabajamos juntos en el estilo antes de escribir código. Ve Ud.
                 la maqueta y la aprueba. Si algo no le convence, hacemos ajustes
                 hasta que quede perfecto.
               </p>
@@ -1382,21 +1394,25 @@
           </div>
 
           <!-- FAQ 7 -->
-          <div
-            class="glass-card rounded-2xl fade-in"
-            style="cursor: pointer"
-            onclick="toggleFaq(this)"
-          >
-            <div class="flex items-center justify-between p-6">
-              <h3 class="font-semibold pr-4">
-                ¿Necesito mi propio dominio y hosting?
-              </h3>
-              <i class="fas fa-plus faq-icon text-primary flex-shrink-0"></i>
-            </div>
-            <div class="faq-answer px-6 pb-0">
+          <div class="glass-card rounded-2xl fade-in faq-item">
+            <h3 class="font-semibold">
+              <button
+                type="button"
+                class="faq-toggle p-6"
+                aria-expanded="false"
+                aria-controls="faq-answer-7"
+              >
+                <span class="pr-4">¿Necesito mi propio dominio y hosting?</span>
+                <i
+                  class="fas fa-plus faq-icon text-primary flex-shrink-0"
+                  aria-hidden="true"
+                ></i>
+              </button>
+            </h3>
+            <div id="faq-answer-7" class="faq-answer px-6 pb-0" hidden>
               <p class="text-gray-400 text-sm leading-relaxed pb-6">
                 Le ayudamos a elegir y a registrar dominio y hosting.
-                Recomiendamos proveedores confiables y económicos. Toda la
+                Recomendamos proveedores confiables y económicos. Toda la
                 configuración técnica (DNS, SSL, despliegue) la manejamos
                 nosotros — no necesita preocuparse por eso.
               </p>
@@ -1404,21 +1420,25 @@
           </div>
 
           <!-- FAQ 8 -->
-          <div
-            class="glass-card rounded-2xl fade-in"
-            style="cursor: pointer"
-            onclick="toggleFaq(this)"
-          >
-            <div class="flex items-center justify-between p-6">
-              <h3 class="font-semibold pr-4">
-                ¿Podré editar el sitio yo mismo?
-              </h3>
-              <i class="fas fa-plus faq-icon text-primary flex-shrink-0"></i>
-            </div>
-            <div class="faq-answer px-6 pb-0">
+          <div class="glass-card rounded-2xl fade-in faq-item">
+            <h3 class="font-semibold">
+              <button
+                type="button"
+                class="faq-toggle p-6"
+                aria-expanded="false"
+                aria-controls="faq-answer-8"
+              >
+                <span class="pr-4">¿Podré editar el sitio yo mismo?</span>
+                <i
+                  class="fas fa-plus faq-icon text-primary flex-shrink-0"
+                  aria-hidden="true"
+                ></i>
+              </button>
+            </h3>
+            <div id="faq-answer-8" class="faq-answer px-6 pb-0" hidden>
               <p class="text-gray-400 text-sm leading-relaxed pb-6">
                 Sí, si el sitio está en WordPress. Si es HTML/CSS puro, le damos
-                una breve guía para hacer cambios simples. También puedemos
+                una breve guía para hacer cambios simples. También podemos
                 configurar un panel de administración sencillo para editar
                 contenido sin saber código.
               </p>
@@ -1457,7 +1477,7 @@
                   <i class="fas fa-envelope w-8 h-8 text-primary"></i>
                 </div>
                 <div>
-                  <div class="text-sm text-gray-500">Correo Electrónico</div>
+                  <div class="text-sm text-gray-400">Correo Electrónico</div>
                   <a
                     href="mailto:contact@ixelab.tech"
                     class="text-white hover:text-primary transition-colors"
@@ -1472,7 +1492,7 @@
                   <i class="fab fa-whatsapp text-primary"></i>
                 </div>
                 <div>
-                  <div class="text-sm text-gray-500">WhatsApp</div>
+                  <div class="text-sm text-gray-400">WhatsApp</div>
                   <a
                     href="tel:+79818635525"
                     class="text-white hover:text-primary transition-colors"
@@ -1487,7 +1507,7 @@
                   <i class="fas fa-map-marker-alt text-primary"></i>
                 </div>
                 <div>
-                  <div class="text-sm text-gray-500">Ubicación</div>
+                  <div class="text-sm text-gray-400">Ubicación</div>
                   <span class="text-white"
                     >100% remoto. Atendemos a clientes en todo el mundo.</span
                   >
@@ -1500,7 +1520,7 @@
                   <i class="fas fa-clock text-primary"></i>
                 </div>
                 <div>
-                  <div class="text-sm text-gray-500">Plazo de respuesta</div>
+                  <div class="text-sm text-gray-400">Plazo de respuesta</div>
                   <span class="text-white">24 horas a más tardar</span>
                 </div>
               </div>
@@ -1508,7 +1528,7 @@
 
             <!-- Social Links -->
             <div class="mt-10">
-              <p class="text-sm text-gray-500 mb-4">
+              <p class="text-sm text-gray-400 mb-4">
                 Conozca al fundador de IxeLab
               </p>
               <div class="flex gap-3">
@@ -1516,17 +1536,19 @@
                   href="https://github.com/agustinpena"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="w-10 h-10 rounded-lg glass flex items-center justify-center text-gray-400 hover:text-primary hover:border-primary/30 transition-all"
+                  class="w-10 h-10 rounded-lg glass flex items-center justify-center text-gray-400 hover:text-primary hover:border-primary/30 transition-all touch-target"
+                  aria-label="GitHub del fundador de IxeLab (se abre en una pestaña nueva)"
                 >
-                  <i class="fab fa-github"></i>
+                  <i class="fab fa-github" aria-hidden="true"></i>
                 </a>
                 <a
                   href="https://linkedin.com/in/agustinpena"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="w-10 h-10 rounded-lg glass flex items-center justify-center text-gray-400 hover:text-primary hover:border-primary/30 transition-all"
+                  class="w-10 h-10 rounded-lg glass flex items-center justify-center text-gray-400 hover:text-primary hover:border-primary/30 transition-all touch-target"
+                  aria-label="LinkedIn del fundador de IxeLab (se abre en una pestaña nueva)"
                 >
-                  <i class="fab fa-linkedin-in"></i>
+                  <i class="fab fa-linkedin-in" aria-hidden="true"></i>
                 </a>
               </div>
             </div>
@@ -1538,6 +1560,7 @@
               class="glass-card rounded-2xl p-8"
               action="https://formspree.io/f/mykqlyen"
               method="POST"
+              aria-label="Formulario de contacto"
             >
               <div class="grid sm:grid-cols-2 gap-6 mb-6">
                 <div>
@@ -1553,7 +1576,7 @@
                     autocomplete="given-name"
                     required
                     placeholder="Juan"
-                    class="w-full px-4 py-3 rounded-xl bg-dark-800 border border-dark-600 text-white placeholder-gray-500 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all"
+                    class="w-full px-4 py-3 rounded-xl bg-dark-800 border border-dark-600 text-white placeholder-gray-500 focus:border-primary focus:ring-1 focus:ring-primary transition-all"
                   />
                 </div>
                 <div>
@@ -1569,7 +1592,7 @@
                     autocomplete="family-name"
                     required
                     placeholder="Pérez"
-                    class="w-full px-4 py-3 rounded-xl bg-dark-800 border border-dark-600 text-white placeholder-gray-500 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all"
+                    class="w-full px-4 py-3 rounded-xl bg-dark-800 border border-dark-600 text-white placeholder-gray-500 focus:border-primary focus:ring-1 focus:ring-primary transition-all"
                   />
                 </div>
               </div>
@@ -1587,7 +1610,7 @@
                   autocomplete="email"
                   required
                   placeholder="juan@ejemplo.com"
-                  class="w-full px-4 py-3 rounded-xl bg-dark-800 border border-dark-600 text-white placeholder-gray-500 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all"
+                  class="w-full px-4 py-3 rounded-xl bg-dark-800 border border-dark-600 text-white placeholder-gray-500 focus:border-primary focus:ring-1 focus:ring-primary transition-all"
                 />
               </div>
 
@@ -1601,7 +1624,7 @@
                   id="servicio"
                   name="servicio"
                   autocomplete="off"
-                  class="w-full px-4 py-3 rounded-xl bg-dark-800 border border-dark-600 text-white focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all appearance-none cursor-pointer"
+                  class="w-full px-4 py-3 rounded-xl bg-dark-800 border border-dark-600 text-white focus:border-primary focus:ring-1 focus:ring-primary transition-all appearance-none cursor-pointer"
                 >
                   <option value="" disabled selected>
                     Seleccione un servicio
@@ -1628,7 +1651,7 @@
                   autocomplete="off"
                   required
                   placeholder="Describa su negocio, sus objetivos y cualquier requisito específico..."
-                  class="w-full px-4 py-3 rounded-xl bg-dark-800 border border-dark-600 text-white placeholder-gray-500 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all resize-none"
+                  class="w-full px-4 py-3 rounded-xl bg-dark-800 border border-dark-600 text-white placeholder-gray-500 focus:border-primary focus:ring-1 focus:ring-primary transition-all resize-none"
                 ></textarea>
               </div>
 
@@ -1637,9 +1660,16 @@
                 class="btn-primary w-full flex items-center justify-center gap-2 px-8 py-4 bg-primary hover:bg-accent text-dark-900 font-bold rounded-xl text-lg hover:shadow-lg hover:shadow-primary/30 transition-all"
               >
                 Enviar Mensaje
-                <i class="fas fa-envelope"></i>
+                <i class="fas fa-envelope" aria-hidden="true"></i>
               </button>
-              <p class="text-xs text-gray-500 mt-4 text-center">
+              <p
+                id="form-status"
+                class="form-status text-sm mt-3 text-center"
+                role="status"
+                aria-live="polite"
+                aria-atomic="true"
+              ></p>
+              <p class="text-xs text-gray-400 mt-4 text-center">
                 Recibirá respuesta a más tardar en 24 horas.
               </p>
             </form>
@@ -1647,6 +1677,7 @@
         </div>
       </div>
     </section>
+    </main>
 
     <!-- ==================== FOOTER ==================== -->
     <footer class="border-t border-dark-600/50 py-12">
@@ -1657,7 +1688,7 @@
             <a href="#hero" class="flex items-center gap-2 mb-4">
               <img
                 src="/assets/images/logo.svg"
-                alt="Ixelab"
+                alt="Logo de IxeLab"
                 class="h-8 object-contain"
               />
               <span class="text-4xl font-bold tracking-tight"
@@ -1673,17 +1704,19 @@
                 href="https://github.com/agustinpena"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="w-9 h-9 rounded-lg bg-dark-700 hover:bg-dark-600 flex items-center justify-center text-gray-400 hover:text-primary transition-all"
+                class="w-9 h-9 rounded-lg bg-dark-700 hover:bg-dark-600 flex items-center justify-center text-gray-400 hover:text-primary transition-all touch-target"
+                aria-label="GitHub del fundador de IxeLab (se abre en una pestaña nueva)"
               >
-                <i class="fab fa-github"></i>
+                <i class="fab fa-github" aria-hidden="true"></i>
               </a>
               <a
                 href="https://linkedin.com/in/agustinpena"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="w-9 h-9 rounded-lg bg-dark-700 hover:bg-dark-600 flex items-center justify-center text-gray-400 hover:text-primary transition-all"
+                class="w-9 h-9 rounded-lg bg-dark-700 hover:bg-dark-600 flex items-center justify-center text-gray-400 hover:text-primary transition-all touch-target"
+                aria-label="LinkedIn del fundador de IxeLab (se abre en una pestaña nueva)"
               >
-                <i class="fab fa-linkedin-in"></i>
+                <i class="fab fa-linkedin-in" aria-hidden="true"></i>
               </a>
             </div>
           </div>
@@ -1751,9 +1784,7 @@
 
           <!-- Legal -->
           <div>
-            <a href="/legal.html">
-              <h3 class="font-semibold mb-4">Legal</h3>
-            </a>
+            <h3 class="font-semibold mb-4">Legal</h3>
             <ul class="space-y-2 text-sm text-gray-400">
               <li>
                 <a
@@ -1784,10 +1815,10 @@
         <div
           class="border-t border-dark-600/50 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4"
         >
-          <p class="text-sm text-gray-500">
+          <p class="text-sm text-gray-400">
             &copy; 2026 IxeLab. TODOS LOS DERECHOS RESERVADOS.
           </p>
-          <p class="text-sm text-gray-500">
+          <p class="text-sm text-gray-400">
             Hecho con dedicación para hacer crecer su negocio.
           </p>
         </div>
@@ -1797,11 +1828,13 @@
     <!-- ==================== BACK TO TOP BUTTON ==================== -->
     <button
       id="back-to-top"
-      onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+      type="button"
       class="fixed bottom-6 right-6 w-12 h-12 rounded-xl bg-primary hover:bg-accent text-dark-900 flex items-center justify-center shadow-lg shadow-primary/20 hover:shadow-primary/40 transition-all z-40 opacity-0 translate-y-4 pointer-events-none"
-      aria-label="Back to top"
+      aria-label="Volver arriba"
+      tabindex="-1"
+      aria-hidden="true"
     >
-      <i class="fas fa-arrow-up"></i>
+      <i class="fas fa-arrow-up" aria-hidden="true"></i>
     </button>
 
     <!-- ==================== JAVASCRIPT ==================== -->

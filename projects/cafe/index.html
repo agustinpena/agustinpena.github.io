@@ -1,26 +1,26 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Aroma — Cafetería en el corazón de la ciudad</title>
+    <title>Aroma — Coffee Shop in the Heart of the City</title>
+
+    <!-- ================= CSS ================= -->
+    <link rel="stylesheet" href="../../css/style-cafe.css" />
     <link rel="stylesheet" href="css/output.css" />
 
-    <!-- ============ FAVICON ================= -->
+    <!-- ================= FAVICON ================= -->
     <link
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E☕%3C/text%3E%3C/svg%3E"
     />
-
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
     />
-    <!-- <script src="/js/script-cafe.js"></script> -->
-    <link rel="stylesheet" href="/css/style-cafe.css" />
   </head>
   <body>
-    <!-- ========== NAVEGACIÓN ========== -->
+    <!-- ========== NAVIGATION ========== -->
     <nav
       id="navbar"
       class="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
@@ -39,27 +39,27 @@
             >
           </a>
 
-          <!-- Navegación Desktop -->
+          <!-- Desktop Navigation -->
           <div class="hidden md:flex items-center gap-8">
             <a
               href="#services"
               class="nav-link text-coffee-950 hover:text-coffee-600 font-medium transition-colors text-sm tracking-wide"
-              >Servicios</a
+              >Services</a
             >
             <a
               href="#testimonial"
               class="nav-link text-coffee-950 hover:text-coffee-600 font-medium transition-colors text-sm tracking-wide"
-              >Testimonios</a
+              >Testimonials</a
             >
             <a
               href="#contact"
               class="nav-link text-coffee-950 hover:text-coffee-600 font-medium transition-colors text-sm tracking-wide"
-              >Contacto</a
+              >Contact</a
             >
             <a
               href="#booking"
               class="bg-coffee-500 hover:bg-coffee-600 text-white px-5 py-2.5 rounded-full font-medium text-sm transition-all duration-300 hover:shadow-lg"
-              >Reservar</a
+              >Book a Table</a
             >
           </div>
 
@@ -67,7 +67,7 @@
           <button
             id="hamburgerBtn"
             class="hamburger md:hidden p-2 focus:outline-none"
-            aria-label="Menú"
+            aria-label="Menu"
           >
             <span></span>
             <span></span>
@@ -77,7 +77,7 @@
       </div>
     </nav>
 
-    <!-- Menú Móvil -->
+    <!-- Mobile Menu -->
     <div
       id="mobileMenu"
       class="mobile-menu fixed top-0 right-0 w-72 h-full bg-coffee-50 shadow-2xl z-50 flex flex-col"
@@ -100,22 +100,22 @@
         <a
           href="#services"
           class="mobile-link text-coffee-800 hover:text-coffee-500 hover:bg-coffee-100 py-3 px-4 rounded-lg font-medium transition-all"
-          >Servicios</a
+          >Services</a
         >
         <a
           href="#testimonial"
           class="mobile-link text-coffee-800 hover:text-coffee-500 hover:bg-coffee-100 py-3 px-4 rounded-lg font-medium transition-all"
-          >Testimonios</a
+          >Testimonials</a
         >
         <a
           href="#contact"
           class="mobile-link text-coffee-800 hover:text-coffee-500 hover:bg-coffee-100 py-3 px-4 rounded-lg font-medium transition-all"
-          >Contacto</a
+          >Contact</a
         >
         <a
           href="#booking"
           class="mt-4 bg-coffee-500 hover:bg-coffee-600 text-white text-center py-3 px-4 rounded-full font-medium transition-all"
-          >Reservar</a
+          >Book a Table</a
         >
       </div>
       <div class="mt-auto p-6 border-t border-coffee-200">
@@ -123,12 +123,12 @@
           <i class="fa-solid fa-phone mr-2"></i>+7 (999) 123-45-67
         </p>
         <p class="text-coffee-600 text-sm mt-2">
-          <i class="fa-solid fa-location-dot mr-2"></i>Av. Principal 123, Centro
+          <i class="fa-solid fa-location-dot mr-2"></i>Main St. 123, Downtown
         </p>
       </div>
     </div>
 
-    <!-- Overlay móvil -->
+    <!-- Mobile overlay -->
     <div
       id="overlay"
       class="fixed inset-0 bg-black/40 z-40 hidden transition-opacity duration-300"
@@ -139,10 +139,10 @@
       id="hero"
       class="relative min-h-screen flex items-center hero-grain overflow-hidden"
     >
-      <!-- Imagen de fondo -->
+      <!-- Background image -->
       <div class="absolute inset-0">
         <img
-          src="/assets/images/cafe/cafe-hero.webp"
+          src="../../assets/images/cafe/cafe-hero.webp"
           alt=""
           class="w-full h-full object-cover"
         />
@@ -151,7 +151,7 @@
         ></div>
       </div>
 
-      <!-- Círculos decorativos -->
+      <!-- Decorative circles -->
       <div
         class="absolute top-20 right-10 w-64 h-64 bg-coffee-400/10 rounded-full blur-3xl"
       ></div>
@@ -159,12 +159,12 @@
         class="absolute bottom-20 left-10 w-48 h-48 bg-coffee-300/10 rounded-full blur-3xl"
       ></div>
 
-      <!-- Contenido -->
+      <!-- Content -->
       <div
         class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-32 md:py-0 w-full"
       >
         <div class="max-w-2xl">
-          <!-- Animación de vapor -->
+          <!-- Steam animation -->
           <div class="flex gap-2 mb-6 ml-2">
             <div
               class="steam-line w-0.5 h-8 bg-coffee-300/50 rounded-full"
@@ -180,23 +180,22 @@
           <p
             class="text-coffee-300 font-medium tracking-[0.25em] uppercase text-xs md:text-sm mb-4 fade-in-up"
           >
-            Cafetería en el corazón de la ciudad
+            Coffee Shop in the Heart of the City
           </p>
 
           <h1
             class="font-['Playfair_Display'] text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-tight mb-6 fade-in-up"
           >
-            Empieza el día<br />
-            <span class="text-coffee-400">con verdadero</span><br />
-            café
+            Start your day<br />
+            with <span class="text-coffee-400">real</span><br />
+            coffee
           </h1>
 
           <p
             class="text-coffee-200/80 text-base md:text-lg leading-relaxed mb-10 max-w-lg fade-in-up"
           >
-            Cada taza en "Aroma" es un pequeño viaje. Tostamos el grano nosotros
-            mismos, lo preparamos con alma y creamos un lugar al que siempre
-            quieres volver.
+            Every cup at "Aroma" is a small journey. We roast our own beans,
+            brew with soul, and create a place you always want to come back to.
           </p>
 
           <div class="flex flex-col sm:flex-row gap-4 fade-in-up">
@@ -205,18 +204,18 @@
               class="btn-pulse inline-flex items-center justify-center gap-2 bg-coffee-500 hover:bg-coffee-400 text-white px-8 py-4 rounded-full font-semibold text-base transition-all duration-300 hover:shadow-xl hover:shadow-coffee-500/25"
             >
               <i class="fa-solid fa-calendar-check text-sm"></i>
-              Reservar mesa
+              Book a Table
             </a>
             <a
               href="#services"
               class="inline-flex items-center justify-center gap-2 border-2 border-coffee-300/40 text-coffee-100 hover:bg-white/10 px-8 py-4 rounded-full font-medium text-base transition-all duration-300"
             >
-              Conoce más
+              Learn More
               <i class="fa-solid fa-arrow-down text-sm"></i>
             </a>
           </div>
 
-          <!-- Estadísticas -->
+          <!-- Stats -->
           <div class="flex gap-8 mt-14 fade-in-up">
             <div>
               <p
@@ -224,7 +223,7 @@
               >
                 12+
               </p>
-              <p class="text-coffee-300/70 text-sm mt-1">años de historia</p>
+              <p class="text-coffee-300/70 text-sm mt-1">years of history</p>
             </div>
             <div class="w-px bg-coffee-300/20"></div>
             <div>
@@ -233,7 +232,7 @@
               >
                 50+
               </p>
-              <p class="text-coffee-300/70 text-sm mt-1">variedades de café</p>
+              <p class="text-coffee-300/70 text-sm mt-1">coffee varieties</p>
             </div>
             <div class="w-px bg-coffee-300/20"></div>
             <div>
@@ -242,13 +241,13 @@
               >
                 8k+
               </p>
-              <p class="text-coffee-300/70 text-sm mt-1">clientes al mes</p>
+              <p class="text-coffee-300/70 text-sm mt-1">customers per month</p>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Indicador de scroll -->
+      <!-- Scroll indicator -->
       <div class="absolute bottom-8 left-1/2 -translate-x-1/2 scroll-indicator">
         <div
           class="w-6 h-10 border-2 border-coffee-300/40 rounded-full flex justify-center pt-2"
@@ -258,27 +257,27 @@
       </div>
     </section>
 
-    <!-- ========== SERVICIOS ========== -->
+    <!-- ========== SERVICES ========== -->
     <section id="services" class="py-20 md:py-28 bg-coffee-50">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <!-- Encabezado -->
+        <!-- Header -->
         <div class="text-center mb-14 md:mb-20 reveal">
           <p
             class="text-coffee-500 font-medium tracking-[0.2em] uppercase text-xs md:text-sm mb-3"
           >
-            Nuestros servicios
+            Our Services
           </p>
           <h2
             class="font-['Playfair_Display'] text-3xl md:text-4xl lg:text-5xl font-bold text-coffee-950 mb-4"
           >
-            Qué ofrecemos
+            What We Offer
           </h2>
           <div class="w-16 h-1 bg-coffee-400 mx-auto rounded-full"></div>
         </div>
 
-        <!-- Tarjetas -->
+        <!-- Cards -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-          <!-- Tarjeta 1 -->
+          <!-- Card 1 -->
           <div
             class="service-card bg-white rounded-2xl p-8 md:p-10 border border-coffee-100 group reveal"
           >
@@ -292,22 +291,22 @@
             <h3
               class="font-['Playfair_Display'] text-xl md:text-2xl font-bold text-coffee-950 mb-3"
             >
-              Café de autor
+              Artisan Coffee
             </h3>
             <p class="text-coffee-700 leading-relaxed">
-              Tostamos el grano en nuestro propio tostadero — desde Etiopía
-              hasta Colombia. Cada variedad la revelamos para que sientas
-              frutas, chocolate o flores. No es el café de máquina.
+              We roast our own beans — from Ethiopia to Colombia. Each variety
+              reveals notes of fruit, chocolate, or flowers. This is not
+              machine-made coffee.
             </p>
             <div
               class="mt-6 flex items-center gap-2 text-coffee-500 font-medium text-sm group-hover:gap-3 transition-all duration-300"
             >
-              <span>Más información</span>
+              <span>Learn More</span>
               <i class="fa-solid fa-arrow-right text-xs"></i>
             </div>
           </div>
 
-          <!-- Tarjeta 2 -->
+          <!-- Card 2 -->
           <div
             class="service-card bg-white rounded-2xl p-8 md:p-10 border border-coffee-100 group reveal"
           >
@@ -321,23 +320,22 @@
             <h3
               class="font-['Playfair_Display'] text-xl md:text-2xl font-bold text-coffee-950 mb-3"
             >
-              Repostería casera
+              Homemade Pastries
             </h3>
             <p class="text-coffee-700 leading-relaxed">
-              Croissants que se deshacen en la boca. Cheesecakes de los que no
-              puedes dejar de comer. Todo horneado por la mañana, caliente para
-              tu primer espresso. Recetas probadas por años, sin
-              industrializados.
+              Croissants that melt in your mouth. Cheesecakes you can't stop
+              eating. All baked fresh in the morning, warm for your first
+              espresso. Time-tested recipes, no processed ingredients.
             </p>
             <div
               class="mt-6 flex items-center gap-2 text-coffee-500 font-medium text-sm group-hover:gap-3 transition-all duration-300"
             >
-              <span>Más información</span>
+              <span>Learn More</span>
               <i class="fa-solid fa-arrow-right text-xs"></i>
             </div>
           </div>
 
-          <!-- Tarjeta 3 -->
+          <!-- Card 3 -->
           <div
             class="service-card bg-white rounded-2xl p-8 md:p-10 border border-coffee-100 group reveal"
           >
@@ -351,17 +349,17 @@
             <h3
               class="font-['Playfair_Display'] text-xl md:text-2xl font-bold text-coffee-950 mb-3"
             >
-              Zona de coworking
+              Coworking Zone
             </h3>
             <p class="text-coffee-700 leading-relaxed">
-              Espacio tranquilo con buen Wi-Fi y enchufes en cada mesa. Trabaja
-              con tu portátil sin molestar. De día — para freelancers, de noche
-              — para encuentros. Café ilimitado.
+              A quiet space with good Wi-Fi and power outlets at every table.
+              Work on your laptop without distractions. By day — for
+              freelancers, by night — for gatherings. Unlimited coffee.
             </p>
             <div
               class="mt-6 flex items-center gap-2 text-coffee-500 font-medium text-sm group-hover:gap-3 transition-all duration-300"
             >
-              <span>Más información</span>
+              <span>Learn More</span>
               <i class="fa-solid fa-arrow-right text-xs"></i>
             </div>
           </div>
@@ -369,12 +367,12 @@
       </div>
     </section>
 
-    <!-- ========== TESTIMONIO ========== -->
+    <!-- ========== TESTIMONIALS ========== -->
     <section
       id="testimonial"
       class="py-20 md:py-28 bg-coffee-950 relative overflow-hidden"
     >
-      <!-- Elementos decorativos -->
+      <!-- Decorative elements -->
       <div
         class="absolute top-0 left-0 w-80 h-80 bg-coffee-600/5 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2"
       ></div>
@@ -387,12 +385,12 @@
           <p
             class="text-coffee-400 font-medium tracking-[0.2em] uppercase text-xs md:text-sm mb-3"
           >
-            Testimonios de clientes
+            Customer Testimonials
           </p>
           <h2
             class="font-['Playfair_Display'] text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-4"
           >
-            Lo que dicen de nosotros
+            What People Say About Us
           </h2>
           <div class="w-16 h-1 bg-coffee-500 mx-auto rounded-full"></div>
         </div>
@@ -401,7 +399,7 @@
           <div
             class="relative bg-coffee-900/50 backdrop-blur-sm border border-coffee-700/30 rounded-3xl p-8 md:p-12"
           >
-            <!-- Icono de comillas -->
+            <!-- Quote icon -->
             <div
               class="absolute -top-5 left-8 md:left-12 w-10 h-10 bg-coffee-500 rounded-full flex items-center justify-center"
             >
@@ -409,29 +407,29 @@
             </div>
 
             <div class="flex flex-col md:flex-row gap-8 items-center">
-              <!-- Foto -->
+              <!-- Photo -->
               <div class="flex-shrink-0">
                 <div
                   class="w-24 h-24 md:w-28 md:h-28 rounded-full overflow-hidden border-4 border-coffee-500/30 shadow-lg"
                 >
                   <img
-                    src="/assets/images/cafe/cafe-testimonials.jpg"
+                    src="../../assets/images/cafe/cafe-testimonials.jpg"
                     alt="Ana Pérez"
                     class="w-full h-full object-cover"
                   />
                 </div>
               </div>
 
-              <!-- Contenido -->
+              <!-- Content -->
               <div class="text-center md:text-left">
                 <p
                   class="text-coffee-100 text-lg md:text-xl leading-relaxed mb-6 italic"
                 >
-                  «Vengo aquí cada mañana desde hace tres años. Para mí, "Aroma"
-                  no es solo café, es un ritual. El capuchino siempre es
-                  excelente, los croissants están calientes y el ambiente es
-                  como estar en casa, pero más bonito. Y lo mejor — no es
-                  pretencioso, es genuinamente acogedor.»
+                  «I come here every morning for three years now. For me,
+                  "Aroma" is not just coffee — it's a ritual. The cappuccino is
+                  always excellent, the croissants are warm, and the atmosphere
+                  feels like home, but better. And the best part — it's not
+                  pretentious, it's genuinely cozy.»
                 </p>
 
                 <div>
@@ -441,11 +439,11 @@
                     Ana Pérez
                   </p>
                   <p class="text-coffee-400 text-sm mt-1">
-                    periodista, cliente habitual
+                    journalist, regular customer
                   </p>
                 </div>
 
-                <!-- Estrellas -->
+                <!-- Stars -->
                 <div class="flex gap-1 mt-3 justify-center md:justify-start">
                   <i class="fa-solid fa-star text-coffee-400 text-sm"></i>
                   <i class="fa-solid fa-star text-coffee-400 text-sm"></i>
@@ -460,31 +458,31 @@
       </div>
     </section>
 
-    <!-- ========== FORMULARIO DE CONTACTO ========== -->
+    <!-- ========== CONTACT FORM ========== -->
     <section id="contact" class="py-20 md:py-28 bg-coffee-50 relative">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div
           class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start"
         >
-          <!-- Izquierda: Info -->
+          <!-- Left: Info -->
           <div class="reveal">
             <p
               class="text-coffee-500 font-medium tracking-[0.2em] uppercase text-xs md:text-sm mb-3"
             >
-              Contáctanos
+              Contact Us
             </p>
             <h2
               class="font-['Playfair_Display'] text-3xl md:text-4xl lg:text-5xl font-bold text-coffee-950 mb-6"
             >
-              Escríbenos — <br />siempre estamos aquí
+              Write to Us — <br />we're always here
             </h2>
             <p class="text-coffee-700 leading-relaxed mb-10 max-w-lg">
-              ¿Tienes una pregunta, sugerencia o quieres reservar una mesa con
-              antelación? Completa el formulario y te llamaremos en una hora en
-              horario laboral. O llámanos directamente.
+              Have a question, suggestion, or want to book a table in advance?
+              Fill out the form and we'll call you within an hour during
+              business hours. Or call us directly.
             </p>
 
-            <!-- Detalles de contacto -->
+            <!-- Contact details -->
             <div class="space-y-5">
               <div class="flex items-center gap-4">
                 <div
@@ -493,10 +491,8 @@
                   <i class="fa-solid fa-location-dot text-coffee-600"></i>
                 </div>
                 <div>
-                  <p class="font-medium text-coffee-950">Dirección</p>
-                  <p class="text-coffee-600 text-sm">
-                    Av. Principal 123, Centro
-                  </p>
+                  <p class="font-medium text-coffee-950">Address</p>
+                  <p class="text-coffee-600 text-sm">Main St. 123, Downtown</p>
                 </div>
               </div>
 
@@ -507,7 +503,7 @@
                   <i class="fa-solid fa-phone text-coffee-600"></i>
                 </div>
                 <div>
-                  <p class="font-medium text-coffee-950">Teléfono</p>
+                  <p class="font-medium text-coffee-950">Phone</p>
                   <p class="text-coffee-600 text-sm">+7 (999) 123-45-67</p>
                 </div>
               </div>
@@ -519,27 +515,27 @@
                   <i class="fa-solid fa-clock text-coffee-600"></i>
                 </div>
                 <div>
-                  <p class="font-medium text-coffee-950">Horario</p>
+                  <p class="font-medium text-coffee-950">Hours</p>
                   <p class="text-coffee-600 text-sm">
-                    Lun—Vie: 7:00—22:00 · Sáb—Dom: 8:00—23:00
+                    Mon—Fri: 7:00—22:00 · Sat—Sun: 8:00—23:00
                   </p>
                 </div>
               </div>
             </div>
 
-            <!-- Imagen -->
+            <!-- Image -->
             <div
               class="mt-10 rounded-2xl overflow-hidden shadow-lg hidden lg:block"
             >
               <img
-                src="/assets/images/cafe/cafe-interior.jpg"
-                alt="Interior de la cafetería Aroma"
+                src="../../assets/images/cafe/cafe-interior.jpg"
+                alt="Aroma Coffee Shop interior"
                 class="w-full h-52 object-cover"
               />
             </div>
           </div>
 
-          <!-- Derecha: Formulario -->
+          <!-- Right: Form -->
           <div class="reveal">
             <div
               class="bg-white rounded-3xl p-7 md:p-10 shadow-lg border border-coffee-100"
@@ -548,39 +544,39 @@
                 id="booking"
                 class="font-['Playfair_Display'] text-2xl font-bold text-coffee-950 mb-2"
               >
-                Reservar una mesa
+                Book a Table
               </h3>
               <p class="text-coffee-600 text-sm mb-8">
-                Completa el formulario y confirmaremos tu reserva
+                Fill out the form and we'll confirm your reservation
               </p>
 
               <form id="contactForm" class="space-y-5" novalidate>
-                <!-- Nombre -->
+                <!-- Name -->
                 <div>
                   <label
                     for="name"
                     class="block text-sm font-medium text-coffee-800 mb-1.5"
-                    >Tu nombre</label
+                    >Your Name</label
                   >
                   <input
                     type="text"
                     id="name"
                     name="name"
-                    placeholder="Ej: Carlos"
+                    placeholder="e.g. Carlos"
                     required
                     class="w-full px-4 py-3 bg-coffee-50 border border-coffee-200 rounded-xl text-coffee-950 placeholder:text-coffee-400 transition-all duration-300 text-sm"
                   />
                   <p class="error-msg text-red-500 text-xs mt-1 hidden">
-                    Por favor, ingresa tu nombre
+                    Please enter your name
                   </p>
                 </div>
 
-                <!-- Teléfono -->
+                <!-- Phone -->
                 <div>
                   <label
                     for="phone"
                     class="block text-sm font-medium text-coffee-800 mb-1.5"
-                    >Teléfono</label
+                    >Phone Number</label
                   >
                   <input
                     type="tel"
@@ -591,37 +587,37 @@
                     class="w-full px-4 py-3 bg-coffee-50 border border-coffee-200 rounded-xl text-coffee-950 placeholder:text-coffee-400 transition-all duration-300 text-sm"
                   />
                   <p class="error-msg text-red-500 text-xs mt-1 hidden">
-                    Por favor, ingresa un número de teléfono válido
+                    Please enter a valid phone number
                   </p>
                 </div>
 
-                <!-- Mensaje -->
+                <!-- Message -->
                 <div>
                   <label
                     for="message"
                     class="block text-sm font-medium text-coffee-800 mb-1.5"
-                    >Mensaje</label
+                    >Message</label
                   >
                   <textarea
                     id="message"
                     name="message"
                     rows="4"
-                    placeholder="Ej: necesito una mesa para dos el sábado por la noche"
+                    placeholder="e.g. I need a table for two on Saturday night"
                     class="w-full px-4 py-3 bg-coffee-50 border border-coffee-200 rounded-xl text-coffee-950 placeholder:text-coffee-400 transition-all duration-300 resize-none text-sm"
                   ></textarea>
                 </div>
 
-                <!-- Enviar -->
+                <!-- Submit -->
                 <button
                   type="submit"
                   class="w-full bg-coffee-500 hover:bg-coffee-600 text-white py-3.5 rounded-xl font-semibold text-sm transition-all duration-300 hover:shadow-lg hover:shadow-coffee-500/25 flex items-center justify-center gap-2"
                 >
                   <i class="fa-solid fa-paper-plane text-xs"></i>
-                  Enviar
+                  Send
                 </button>
               </form>
 
-              <!-- Mensaje de éxito -->
+              <!-- Success message -->
               <div id="successMsg" class="hidden text-center py-8">
                 <div
                   class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4"
@@ -631,9 +627,9 @@
                 <h4
                   class="font-['Playfair_Display'] text-xl font-bold text-coffee-950 mb-2"
                 >
-                  ¡Gracias!
+                  Thank You!
                 </h4>
-                <p class="text-coffee-600 text-sm">Te llamaremos en breve</p>
+                <p class="text-coffee-600 text-sm">We'll call you shortly</p>
               </div>
             </div>
           </div>
@@ -641,11 +637,11 @@
       </div>
     </section>
 
-    <!-- ========== PIE DE PÁGINA ========== -->
+    <!-- ========== FOOTER ========== -->
     <footer class="bg-coffee-950 pt-16 pb-8">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 md:grid-cols-3 gap-10 mb-12">
-          <!-- Columna 1: Marca -->
+          <!-- Column 1: Brand -->
           <div>
             <div class="flex items-center gap-2 mb-4">
               <i class="fa-solid fa-mug-hot text-coffee-400 text-2xl"></i>
@@ -655,17 +651,17 @@
               >
             </div>
             <p class="text-coffee-400 text-sm leading-relaxed max-w-xs">
-              Cafetería en el centro, donde cada taza es como un pequeño viaje.
-              Trabajamos desde 2012 y no tenemos planes de parar.
+              Coffee shop in the city center, where every cup is like a small
+              journey. We've been working since 2012 and have no plans to stop.
             </p>
           </div>
 
-          <!-- Columna 2: Contacto -->
+          <!-- Column 2: Contact -->
           <div>
             <h4
               class="font-['Playfair_Display'] font-bold text-white text-lg mb-4"
             >
-              Contacto
+              Contact
             </h4>
             <div class="space-y-3">
               <a
@@ -677,25 +673,24 @@
               </a>
               <div class="flex items-center gap-3 text-coffee-400 text-sm">
                 <i class="fa-solid fa-location-dot text-xs"></i>
-                <span>Av. Principal 123, Centro</span>
+                <span>Main St. 123, Downtown</span>
               </div>
               <div class="flex items-center gap-3 text-coffee-400 text-sm">
                 <i class="fa-solid fa-envelope text-xs"></i>
-                <span>hola@aroma.com</span>
+                <span>hello@aroma.com</span>
               </div>
             </div>
           </div>
 
-          <!-- Columna 3: Redes Sociales -->
+          <!-- Column 3: Social Media -->
           <div>
             <h4
               class="font-['Playfair_Display'] font-bold text-white text-lg mb-4"
             >
-              Redes Sociales
+              Social Media
             </h4>
             <p class="text-coffee-400 text-sm mb-4">
-              Síguenos — hay promociones, nuevas recetas y la vida de la
-              cafetería
+              Follow us — promos, new recipes, and coffee shop life
             </p>
             <div class="flex gap-3">
               <a
@@ -734,23 +729,23 @@
           </div>
         </div>
 
-        <!-- Divisor -->
+        <!-- Divider -->
         <div
           class="border-t border-coffee-800/50 pt-8 flex flex-col md:flex-row items-center justify-between gap-4"
         >
           <p class="text-coffee-500 text-xs">
-            © 2024 Aroma. Todos los derechos reservados.
+            © 2024 Aroma. All rights reserved.
           </p>
           <p class="text-coffee-600 text-xs">
-            Hecho con
-            <i class="fa-solid fa-heart text-coffee-500 text-xs"></i> en la
-            ciudad
+            Made with
+            <i class="fa-solid fa-heart text-coffee-500 text-xs"></i> in the
+            city
           </p>
         </div>
       </div>
     </footer>
 
     <!-- ========== JAVASCRIPT ========== -->
-    <script src="/js/script-cafe.js"></script>
+    <script src="../../js/script-cafe.js"></script>
   </body>
 </html>
